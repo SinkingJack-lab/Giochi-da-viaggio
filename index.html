@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giochi da Viaggio</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f47c6">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/* VOICE everyday: un taccuino da viaggio consultato al tavolo del treno
+   IDEA il blocchetto a quadretti del kit, scritto con le due penne (blu e rossa), con linguette colorate per le parti
+   PICTURE ogni scheda ha il suo schema disegnato a penna; il catalogo è una pila di cartellini
+   COLOUR carta bianca a quadretti, inchiostro blu-nero, penna rossa per l'accento, linguette a evidenziatore
+   TYPE Kalam (scritto a mano) per i titoli + Source Sans 3 per il testo
+   LAYOUT laptop: filtri a sinistra, cartellini a destra; telefono: filtri compressi in alto, cartellini in colonna */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121722);--grid:light-dark(rgba(31,71,198,.10),rgba(140,170,255,.07));
+--ink:light-dark(#18233f,#e6eaf4);--soft:light-dark(#55607a,#a3acc2);--line:light-dark(#c9d2e6,#2c3549);
+--paper:light-dark(#ffffff,#171d2a);--blue:light-dark(#1f47c6,#7e9cff);--red:light-dark(#cf2b26,#ff7a72);
+--note:light-dark(#fff2a8,#3d3714);--noteink:light-dark(#3b3000,#f3e7a6);
+--tI:light-dark(#cf2b26,#ff7a72);--tII:light-dark(#1d8048,#5ccf8c);--tIII:light-dark(#1f47c6,#7e9cff);--tIV:light-dark(#d06a00,#ffad55);--tV:light-dark(#7a3dc2,#c39bff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.hand{font-family:Kalam,"Comic Sans MS",cursive;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:18px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(34px,6vw,50px);color:var(--ink)}
+.top h1 span{color:var(--red)}
+.sub{color:var(--soft);margin:4px 0 0}
+.topbtns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);cursor:pointer;font-weight:600}
+.btn.on{background:var(--ink);color:var(--bg)}
+.btn.red{border-color:var(--red);color:var(--red)}
+.btn.red:hover{background:var(--red);color:var(--bg)}
+</style>
+<header class="top">
+  <div>
+    <h1>Giochi da <span>Viaggio</span></h1>
+    <p class="sub" id="sub">53 giochi con un mazzo di carte, qualche dado, carta e penna</p>
+  </div>
+  <div class="topbtns">
+    <button class="btn" id="kidsBtn" aria-pressed="false">Modalità bambini</button>
+    <a class="btn" href="#kit" style="text-decoration:none;display:inline-flex;align-items:center">Kit e mazzi</a>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:24px;padding:0 max(4vw,16px) 48px;max-width:1300px;margin:0 auto}
+.side{position:sticky;top:12px;align-self:start;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.side h2{font-size:22px;margin:2px 0 8px}
+.fl{margin:12px 0 0}
+.fl>b{display:block;font-size:14px;color:var(--soft);font-weight:600;margin-bottom:6px}
+.search{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:4px 11px;border:1.5px solid var(--line);border-radius:999px;background:transparent;cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:44px;height:44px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);cursor:pointer;font-size:20px;font-weight:700}
+.step output{min-width:5.5em;text-align:center;font-weight:600}
+.rand{width:100%;margin-top:16px;min-height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 21px Kalam,cursive;cursor:pointer}
+.reset{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;padding:8px 0;font-size:15px}
+.mfilt{display:none}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.side details>summary{list-style:none}.mfilt{display:block}}
+main:focus{outline:none}
+@media(max-width:820px){body.detail .side{display:none}}
+details.more>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:40px;display:flex;align-items:center}
+</style>
+<div class="wrap" id="app">
+<aside class="side" aria-label="Filtri">
+  <input class="search" id="q" type="search" placeholder="Cerca: bluff, Perudo, memoria…" aria-label="Cerca un gioco">
+  <div class="fl"><b>Parte</b><div class="chips" id="fParts"></div></div>
+  <details class="more" id="moreF" open>
+    <summary>Filtri: giocatori, età, durata, materiale</summary>
+    <div class="fl"><b>Quanti siete</b><div class="step"><button id="pMinus" aria-label="Meno giocatori">−</button><output id="pOut">tutti</output><button id="pPlus" aria-label="Più giocatori">+</button></div></div>
+    <div class="fl"><b>Età del più piccolo</b><div class="step"><button id="aMinus" aria-label="Età minore">−</button><output id="aOut">adulti</output><button id="aPlus" aria-label="Età maggiore">+</button></div></div>
+    <div class="fl"><b>Tempo a disposizione</b><div class="chips" id="fDur"></div></div>
+    <div class="fl"><b>Cosa avete con voi</b><div class="chips" id="fMat"></div></div>
+    <div class="fl"><b>Meccanica</b><div class="chips" id="fTag"></div></div>
+    <div class="fl"><div class="chips"><button class="chip" id="fFav" aria-pressed="false">Solo preferiti</button></div></div>
+  </details>
+  <button class="reset" id="reset">Azzera i filtri</button>
+  <button class="rand" id="rand">Cosa giochiamo?</button>
+</aside>
+
+<style>
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+.count h2{font-size:26px}
+.count small{color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gc{position:relative;display:flex;flex-direction:column;gap:6px;padding:14px 14px 12px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:6px 14px 14px 6px;border-left:7px solid var(--tab);text-decoration:none;color:inherit;transition:transform .15s}
+.gc:hover{transform:translateY(-2px);border-color:var(--ink);border-left-color:var(--tab)}
+.gc .nr{font:700 15px Kalam,cursive;color:var(--tab)}
+.gc h3{font-size:23px}
+.gc .orig{font-size:14px;color:var(--soft)}
+.gc p{margin:0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--soft);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.meta span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.meta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.full{position:absolute;top:12px;right:12px;font:700 13px "Source Sans 3",sans-serif;color:var(--red);border:1.5px solid var(--red);border-radius:6px;padding:0 6px;transform:rotate(3deg)}
+.kidtag{color:var(--tII);font-weight:700}
+.empty{padding:30px;text-align:center;background:var(--paper);border:1.5px dashed var(--line);border-radius:14px}
+</style>
+<main id="main" tabindex="-1"></main>
+</div>
+
+<style>
+.det{max-width:860px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.dhead{border-left:8px solid var(--tab);padding:4px 0 4px 14px;margin:6px 0 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dhead h2{font-size:clamp(32px,5vw,46px)}
+.dhead .orig{color:var(--soft);margin-top:4px}
+.dhead .nr{font:700 18px Kalam,cursive;color:var(--tab)}
+.star{flex:none;width:48px;height:48px;border:2px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.star svg{width:26px;height:26px;stroke:var(--red);stroke-width:2;fill:none}
+.star[aria-pressed=true] svg{fill:var(--red)}
+.mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink);border-radius:12px;background:var(--paper);overflow:hidden}
+.mt div{padding:8px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mt div:nth-child(3n){border-right:0}
+.mt b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+@media(max-width:600px){.mt{grid-template-columns:repeat(2,minmax(0,1fr))}.mt div:nth-child(3n){border-right:1px solid var(--line)}.mt div:nth-child(2n){border-right:0}}
+.blk{margin:22px 0 0}
+.blk>h3{font-size:27px;margin-bottom:8px;color:var(--ink)}
+.blk p{margin:0 0 10px;max-width:68ch}
+.fig2{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:10px;overflow-x:auto}
+.fig2 svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.fig2 figcaption{font-size:14px;color:var(--soft);padding:6px 6px 2px;max-width:68ch}
+.sec{margin:14px 0 0}
+.sec h4{font:700 21px Kalam,cursive;margin:0 0 4px;color:var(--blue)}
+.sec ol{margin:0;padding-left:1.4em;max-width:70ch}
+.sec li{margin:0 0 6px}
+.sec li::marker{color:var(--red);font-weight:700}
+.tb{border-collapse:collapse;margin:6px 0 4px;background:var(--paper);font-size:15px}
+.tb th,.tb td{border:1px solid var(--line);padding:5px 10px;text-align:left}
+.tb th{font-weight:600;color:var(--soft)}
+.kids{background:var(--note);color:var(--noteink);border-radius:4px;padding:16px 18px;box-shadow:0 2px 0 rgba(0,0,0,.08);transform:rotate(-.4deg)}
+.kids h3{font-size:26px;color:var(--noteink)}
+.kids .age{font-weight:700}
+.kids ol{margin:8px 0 0;padding-left:1.3em}
+.kids li{margin-bottom:4px}
+.tip{border-left:4px solid var(--blue);padding:4px 0 4px 14px}
+.rev{font-size:14px;color:var(--soft);border:1.5px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:22px}
+.rev b{color:var(--red)}
+.soon{background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:16px}
+</style>
+
+<script src="dati/catalogo.js"></script>
+<script src="dati/schede-01.js"></script>
+<script src="dati/schede-02.js"></script>
+<script src="schemi.js"></script>
+<script>
+{
+/* ---------- dati: catalogo dei 53 giochi ---------- */
+const PARTS={I:{n:'Carte',c:'var(--tI)'},II:{n:'Dadi',c:'var(--tII)'},III:{n:'Carta e penna',c:'var(--tIII)'},IV:{n:'Party',c:'var(--tIV)'},V:{n:'Memoria e cooperativi',c:'var(--tV)'}};
+const TAGS={deduzione:'Deduzione',bluff:'Bluff',memoria:'Memoria',probabilita:'Probabilità',calcolo:'Calcolo',prese:'Prese',cooperativo:'Cooperativi',sociale:'Sociale',teoria:'Teoria dei giochi',astratto:'Astratti',parole:'Parole',destrezza:'Destrezza e disegno'};
+const MATS={c:'Carte',d:'Dadi',p:'Carta e penna',o:'Niente o oggetti'};
+const DIFF=['','Bassa','Media','Alta'];
+const RAW=GV.RAW;
+const G=RAW.map(r=>({n:r[0],t:r[1],o:r[2],part:r[3],tags:r[4].split(' '),pmin:r[5],pmax:r[6],age:r[7],dmin:r[8],dmax:r[9],diff:r[10],mat:r[11].split(' '),d:r[12]}));
+const byN=Object.fromEntries(G.map(g=>[g.n,g]));
+
+const FULL=GV.FULL;
+/* ---------- icone ---------- */
+const IC={pl:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.3-6 6.5-6s5.7 2 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2 .8 3.2 2.6 3.6 5.6"/></svg>',tm:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',kd:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M7 21l1.5-7h7L17 21M6 12l6-2 6 2"/></svg>'};
+const star='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+const dots=n=>'●'.repeat(n)+'○'.repeat(3-n);
+const range=(a,b)=>a===b?`${a}`:`${a}–${b}`;
+
+/* ---------- stato ---------- */
+const st={q:'',parts:new Set(),tags:new Set(),mats:new Set(),pl:0,age:0,dur:0,fav:false,kids:false};
+let favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('gv-favs')||'[]'));st.kids=localStorage.getItem('gv-kids')==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('gv-favs',JSON.stringify([...favs]));localStorage.setItem('gv-kids',st.kids?'1':'0')}catch(e){}};
+const DURS=[[0,'Qualsiasi'],[15,'≤ 15 min'],[30,'≤ 30 min'],[45,'≤ 45 min']];
+
+const $=id=>document.getElementById(id);
+const chipHTML=(id,label,on,dot)=>`<button class="chip" data-v="${id}" aria-pressed="${on}">${dot?`<span class="dot" style="background:${dot}"></span>`:''}${label}</button>`;
+const renderChips=()=>{
+ $('fParts').innerHTML=Object.entries(PARTS).map(([k,p])=>chipHTML(k,p.n,st.parts.has(k),p.c)).join('');
+ $('fTag').innerHTML=Object.entries(TAGS).map(([k,t])=>chipHTML(k,t,st.tags.has(k))).join('');
+ $('fMat').innerHTML=Object.entries(MATS).map(([k,t])=>chipHTML(k,t,st.mats.has(k))).join('');
+ $('fDur').innerHTML=DURS.map(([v,t])=>chipHTML(v,t,st.dur===v)).join('');
+ $('fFav').setAttribute('aria-pressed',st.fav);
+ $('pOut').textContent=st.pl?`${st.pl} ${st.pl===1?'persona':'persone'}`:'tutti';
+ $('aOut').textContent=st.age?`${st.age} anni`:'adulti';
+ $('kidsBtn').classList.toggle('on',st.kids);$('kidsBtn').setAttribute('aria-pressed',st.kids);
+};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const filtered=()=>G.filter(g=>{
+ if(st.parts.size&&!st.parts.has(g.part))return false;
+ if(st.tags.size&&!g.tags.some(t=>st.tags.has(t)))return false;
+ if(st.mats.size&&!g.mat.every(m=>st.mats.has(m)))return false;
+ if(st.pl&&(st.pl<g.pmin||st.pl>g.pmax))return false;
+ if(st.age&&g.age>st.age)return false;
+ if(st.dur&&g.dmin>st.dur)return false;
+ if(st.fav&&!favs.has(g.n))return false;
+ if(st.q){const h=norm([g.t,g.o,g.d,PARTS[g.part].n,...g.tags.map(t=>TAGS[t])].join(' '));if(!norm(st.q).split(/\s+/).every(w=>h.includes(w)))return false}
+ return true});
+
+const cardHTML=g=>`<a class="gc" href="#gioco-${g.n}" style="--tab:${PARTS[g.part].c}">${FULL[g.n]?'<span class="full">scheda completa</span>':''}<span class="nr">n. ${g.n} · ${PARTS[g.part].n}</span><h3>${g.t}</h3>${g.o?`<span class="orig">(${g.o})</span>`:''}<p>${g.d}</p><div class="meta"><span>${IC.pl}${range(g.pmin,g.pmax)}</span><span>${IC.tm}${range(g.dmin,g.dmax)} min</span><span${st.kids?' class="kidtag"':''}>${IC.kd}${g.age}+</span><span title="Difficoltà">${dots(g.diff)}</span></div></a>`;
+
+const renderList=()=>{
+ const L=filtered();
+ $('main').innerHTML=`<div class="count"><h2>${L.length} ${L.length===1?'gioco':'giochi'}</h2><small>${Object.keys(FULL).length} schede complete su 53</small></div>`+(L.length?`<div class="list">${L.map(cardHTML).join('')}</div>`:`<div class="empty"><p class="hand" style="font-size:24px;margin:0 0 6px">Nessun gioco con questi filtri</p><button class="reset" id="reset2">Azzera i filtri</button></div>`);
+ const r2=$('reset2');if(r2)r2.onclick=resetAll;
+};
+
+const kidsBox=(g,F)=>F&&F.kids?`<section class="blk kids"><h3>Per i bambini: ${F.kids.t}</h3><p class="age" style="margin:4px 0 0">${F.kids.age}</p><ol>${F.kids.li.map(x=>`<li>${x}</li>`).join('')}</ol></section>`:'';
+const renderDetail=n=>{
+ const g=byN[n];if(!g){location.hash='';return}
+ const F=FULL[n],M=F?F.meta:{g:range(g.pmin,g.pmax),m:g.mat.map(m=>MATS[m]).join(', '),diff:DIFF[g.diff],dur:range(g.dmin,g.dmax)+' min',kid:`Dai ${g.age} anni`,mec:g.tags.map(t=>TAGS[t]).join(', ')};
+ const meta=[['Giocatori',M.g],['Materiali',M.m],['Difficoltà',M.diff],['Durata',M.dur],['Per bambini',M.kid],['Meccanica',M.mec]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+ let body='';
+ if(F){
+  const secs=F.sec.map(s=>`<div class="sec"><h4>${s.h}</h4><ol>${s.li.map(x=>`<li>${x}</li>`).join('')}</ol>${s.tb?`<div style="overflow-x:auto"><table class="tb"><tr>${s.tb.h.map(h=>`<th>${h}</th>`).join('')}</tr>${s.tb.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:''}</div>`).join('');
+  body=(st.kids?kidsBox(g,F):'')+`<section class="blk"><h3>Di cosa si tratta</h3><p>${F.desc}</p></section><section class="blk"><h3>Schema</h3><figure class="fig2" style="margin:0">${drawSchema(F.schema)}<figcaption>${F.cap}</figcaption></figure></section><section class="blk"><h3>Regole passo passo</h3>${secs}</section>`+(st.kids?'':kidsBox(g,F))+`<section class="blk"><h3>Consiglio tattico</h3><p class="tip">${F.tip}</p></section>`+(F.rev?`<p class="rev"><b>Nota di revisione.</b> ${F.rev}</p>`:'');
+ } else {
+  body=`<section class="blk"><h3>Di cosa si tratta</h3><p>${g.d}</p></section><div class="blk soon"><p class="hand" style="font-size:22px;margin:0 0 4px">Scheda completa in arrivo</p><p style="margin:0">Regole passo passo, schema illustrato e variante per bambini verranno aggiunti nella fase 2.</p></div>`;
+ }
+ $('main').innerHTML=`<article class="det" style="--tab:${PARTS[g.part].c}"><a class="back" href="#">← Tutti i giochi</a><div class="dhead"><div><span class="nr">n. ${g.n} · ${PARTS[g.part].n}</span><h2>${g.t}</h2>${g.o?`<div class="orig">(${g.o})</div>`:''}</div><button class="star" id="favBtn" aria-pressed="${favs.has(n)}" aria-label="Aggiungi ai preferiti">${star}</button></div><div class="mt">${meta}</div>${body}</article>`;
+ $('favBtn').onclick=()=>{favs.has(n)?favs.delete(n):favs.add(n);save();$('favBtn').setAttribute('aria-pressed',favs.has(n))};
+};
+
+const KIT=`<article class="det" style="--tab:var(--red)"><a class="back" href="#">← Tutti i giochi</a><div class="dhead"><div><span class="nr">Da mettere nello zaino</span><h2>Kit e mazzi derivati</h2></div></div>
+<section class="blk"><h3>Il kit essenziale</h3><div class="sec"><ol>
+<li>2 mazzi da 54 carte francesi con dorsi di colore diverso, da non mescolare nei giochi a informazione nascosta.</li>
+<li>15 dadi a 6 facce (almeno 10): Perudo ne chiede 5 a testa.</li>
+<li>20–30 monete o fiches, oppure tacche a matita sul blocchetto: servono per Corte, Bourré e le puntate.</li>
+<li>Un blocchetto a quadretti, 2 penne di colore diverso e una matita (per La Scatola Nera e Racetrack).</li>
+<li>Qualche piccolo oggetto vario per il Gioco di Kim: tappi, monete, una gomma, una chiave.</li></ol></div></section>
+<section class="blk"><h3>Mazzi derivati da un solo mazzo</h3><div style="overflow-x:auto"><table class="tb">
+<tr><th>Mazzo</th><th>Come si ricava</th></tr>
+<tr><td>Italiano da 40</td><td>Togli 8, 9 e 10; J=8, Q=9, K=10; ♦ = denari, quindi il 7♦ è il settebello.</td></tr>
+<tr><td>Fuochi d'Artificio (Hanabi), 40</td><td>Dall'A al 10 dei quattro semi; valori di gioco nella scheda n. 39.</td></tr>
+<tr><td>La Lettera d'Amore, 16</td><td>4 Assi + 1 Jolly, due 2, due 3, due 4, due 5, un 6, un 7, un 8.</td></tr>
+<tr><td>La Volpe nel Bosco, 33</td><td>Dall'A al J di ♣, ♦ e ♥.</td></tr>
+<tr><td>Corte (Coup), 15</td><td>Tre copie di K, Q, J, 10 e A.</td></tr>
+<tr><td>Teschi (Skull)</td><td>A ogni giocatore 3 carte numerali (fiori) e 1 figura (teschio).</td></tr>
+<tr><td>Lupus</td><td>Re per i lupi, Q♥ Veggente, J♥ Medico, numerali per i cittadini.</td></tr>
+</table></div></section>
+<p class="rev"><b>Correzioni rispetto al compendio.</b> Kit portato a 15 dadi e monete aggiunte; il n. 18 diventa «Tokyo e Craps (Mia, Mäxchen)»; la Parte IV comprende i n. 35, 42, 51, 52 e 53; nuova Parte V «Memoria e cooperativi» con i n. 36–40.</p></article>`;
+
+/* ---------- router ---------- */
+const route=()=>{
+ const h=location.hash.slice(1);const m=h.match(/^gioco-(\d+)$/);
+ document.body.classList.toggle('detail',!!h);
+ if(m)renderDetail(+m[1]);else if(h==='kit')$('main').innerHTML=KIT;else renderList();
+ if(h){window.scrollTo(0,0);$('main').focus({preventScroll:true})}
+};
+const refresh=()=>{renderChips();if(location.hash&&location.hash!=='#'){location.hash=''}else renderList()};
+const toggleSet=(set,v)=>{set.has(v)?set.delete(v):set.add(v)};
+$('fParts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;toggleSet(st.parts,b.dataset.v);refresh()};
+$('fTag').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;toggleSet(st.tags,b.dataset.v);refresh()};
+$('fMat').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;toggleSet(st.mats,b.dataset.v);refresh()};
+$('fDur').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.dur=+b.dataset.v;refresh()};
+$('fFav').onclick=()=>{st.fav=!st.fav;refresh()};
+$('pMinus').onclick=()=>{st.pl=Math.max(0,st.pl-1);refresh()};
+$('pPlus').onclick=()=>{st.pl=Math.min(20,st.pl+1);refresh()};
+$('aMinus').onclick=()=>{st.age=st.age<=4?0:st.age-1;refresh()};
+$('aPlus').onclick=()=>{st.age=st.age===0?4:Math.min(14,st.age+1);refresh()};
+$('q').oninput=e=>{st.q=e.target.value.trim();refresh()};
+const resetAll=()=>{st.q='';st.parts.clear();st.tags.clear();st.mats.clear();st.pl=0;st.age=0;st.dur=0;st.fav=false;$('q').value='';refresh()};
+$('reset').onclick=resetAll;
+$('kidsBtn').onclick=()=>{st.kids=!st.kids;save();renderChips();route()};
+$('rand').onclick=()=>{const L=filtered();if(!L.length){renderList();return}const g=L[Math.floor(Math.random()*L.length)];location.hash='gioco-'+g.n};
+if(matchMedia('(max-width:820px)').matches)$('moreF').open=false;
+window.addEventListener('hashchange',route);
+renderChips();route();
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
