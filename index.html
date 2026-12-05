@@ -161,6 +161,8 @@ details.more>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height
 <script src="dati/schede-01.js"></script>
 <script src="dati/schede-02.js"></script>
 <script src="dati/schede-03.js"></script>
+<script src="dati/schede-04.js"></script>
+<script src="dati/schede-05.js"></script>
 <script src="schemi.js"></script>
 <script>
 {
@@ -211,11 +213,11 @@ const filtered=()=>G.filter(g=>{
  if(st.q){const h=norm([g.t,g.o,g.d,PARTS[g.part].n,...g.tags.map(t=>TAGS[t])].join(' '));if(!norm(st.q).split(/\s+/).every(w=>h.includes(w)))return false}
  return true});
 
-const cardHTML=g=>`<a class="gc" href="#gioco-${g.n}" style="--tab:${PARTS[g.part].c}">${FULL[g.n]?'<span class="full">scheda completa</span>':''}<span class="nr">n. ${g.n} · ${PARTS[g.part].n}</span><h3>${g.t}</h3>${g.o?`<span class="orig">(${g.o})</span>`:''}<p>${g.d}</p><div class="meta"><span>${IC.pl}${range(g.pmin,g.pmax)}</span><span>${IC.tm}${range(g.dmin,g.dmax)} min</span><span${st.kids?' class="kidtag"':''}>${IC.kd}${g.age}+</span><span title="Difficoltà">${dots(g.diff)}</span></div></a>`;
+const cardHTML=g=>`<a class="gc" href="#gioco-${g.n}" style="--tab:${PARTS[g.part].c}">${FULL[g.n]&&Object.keys(FULL).length<G.length?'<span class="full">scheda completa</span>':''}<span class="nr">n. ${g.n} · ${PARTS[g.part].n}</span><h3>${g.t}</h3>${g.o?`<span class="orig">(${g.o})</span>`:''}<p>${g.d}</p><div class="meta"><span>${IC.pl}${range(g.pmin,g.pmax)}</span><span>${IC.tm}${range(g.dmin,g.dmax)} min</span><span${st.kids?' class="kidtag"':''}>${IC.kd}${g.age}+</span><span title="Difficoltà">${dots(g.diff)}</span></div></a>`;
 
 const renderList=()=>{
  const L=filtered();
- $('main').innerHTML=`<div class="count"><h2>${L.length} ${L.length===1?'gioco':'giochi'}</h2><small>${Object.keys(FULL).length} schede complete su 53</small></div>`+(L.length?`<div class="list">${L.map(cardHTML).join('')}</div>`:`<div class="empty"><p class="hand" style="font-size:24px;margin:0 0 6px">Nessun gioco con questi filtri</p><button class="reset" id="reset2">Azzera i filtri</button></div>`);
+ $('main').innerHTML=`<div class="count"><h2>${L.length} ${L.length===1?'gioco':'giochi'}</h2><small>${Object.keys(FULL).length<G.length?Object.keys(FULL).length+" schede complete su "+G.length:"Ogni gioco ha la sua scheda completa"}</small></div>`+(L.length?`<div class="list">${L.map(cardHTML).join('')}</div>`:`<div class="empty"><p class="hand" style="font-size:24px;margin:0 0 6px">Nessun gioco con questi filtri</p><button class="reset" id="reset2">Azzera i filtri</button></div>`);
  const r2=$('reset2');if(r2)r2.onclick=resetAll;
 };
 

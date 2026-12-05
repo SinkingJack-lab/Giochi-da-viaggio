@@ -231,3 +231,219 @@ dots(){
  return [380,200,s];
 }
 });
+
+/* ---------- schemi del blocco 4 (giochi 23–53) ---------- */
+const box=(x,y,w,h,st='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" class="cell" style="${st}"/>`;
+const tint=c=>`fill:color-mix(in srgb,var(--${c}) 22%,var(--paper))`;
+const Xm=(x,y,r=6,c='var(--blue)')=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" style="stroke:${c};stroke-width:2.4;stroke-linecap:round"/>`;
+const Om=(x,y,r=6,c='var(--red)')=>`<circle cx="${x}" cy="${y}" r="${r}" style="fill:none;stroke:${c};stroke-width:2.4"/>`;
+Object.assign(DRAW,{
+bulls(){
+ let s=T(10,18,'Segreto','nm','start')+T(130,18,'Tentativo','nm','start')+T(250,18,'Risposta','nm','start');
+ const row=(y,g,ans,mark)=>{let t='';'4271'.split('').forEach((d,i)=>{t+=box(10+i*26,y,24,30)+T(22+i*26,y+21,d,'nm')});g.split('').forEach((d,i)=>{const m=mark[i];t+=box(130+i*26,y,24,30,m==='t'?tint('red'):m==='m'?tint('blue'):'')+T(142+i*26,y+21,d,'nm')});return t+T(250,y+21,ans,'lbr','start')};
+ s+=row(30,'1234','1 toro, 2 mucche','mt-m')+row(76,'5689','0 e 0: via 5, 6, 8, 9','----');
+ s+=box(10,124,18,18,tint('red'))+T(34,138,'toro: cifra e posto giusti','lb','start')+box(200,124,18,18,tint('blue'))+T(224,138,'mucca: posto sbagliato','lb','start');
+ return [380,152,s];
+},
+salvo(){
+ const c=19,x0=26,y0=24;let s='';
+ for(let i=0;i<10;i++){s+=T(x0+i*c+c/2,y0-6,i+1,'lb')+T(x0-10,y0+i*c+c/2+5,'ABCDEFGHIJ'[i],'lb')}
+ for(let i=0;i<=10;i++){s+=`<line x1="${x0}" y1="${y0+i*c}" x2="${x0+10*c}" y2="${y0+i*c}" class="gl"/><line x1="${x0+i*c}" y1="${y0}" x2="${x0+i*c}" y2="${y0+10*c}" class="gl"/>`}
+ s+=`<rect x="${x0+2*c+2}" y="${y0+2*c+2}" width="${4*c-4}" height="${c-4}" rx="6" class="atom"/><rect x="${x0+7*c+2}" y="${y0+5*c+2}" width="${c-4}" height="${2*c-4}" rx="6" class="atom"/>`;
+ [[1,0],[3,2],[7,1],[4,4],[7,6],[1,8],[9,9]].forEach(([cx,cy])=>{s+=T(x0+cx*c+c/2,y0+cy*c+c/2+5,'1','nm')});
+ s+=T(236,40,'Salva 1: 7 colpi','nm','start')+T(236,66,'Risposta:','lb','start')+T(236,86,'1 sulla corazzata','lbr','start')+T(236,104,'0 sull\'incrociatore','lb','start')+T(236,122,'0 sui caccia','lb','start')+T(236,140,'6 in acqua','lb','start')+T(236,176,'Quale «1» era?','hb','start');
+ return [380,222,s];
+},
+sim(){
+ const P=[...Array(6)].map((_,i)=>{const a=(i*60-90)*Math.PI/180;return [120+78*Math.cos(a),104+78*Math.sin(a)]});
+ const L=(a,b,c,d='')=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" style="stroke:var(--${c});stroke-width:3;stroke-linecap:round;${d}"/>`;
+ let s=L(0,2,'red')+L(2,4,'red')+L(1,3,'blue')+L(3,5,'blue')+L(0,5,'blue')+L(1,4,'red')+L(4,0,'red','stroke-dasharray:6 6;opacity:.6');
+ P.forEach(([x,y],i)=>{s+=`<circle cx="${x}" cy="${y}" r="7" class="coin"/>`});
+ s+=T(232,70,'Il rosso non può','nm','start')+T(232,90,'chiudere la linea','nm','start')+T(232,110,'tratteggiata:','nm','start')+T(232,130,'farebbe un triangolo','lbr','start')+T(232,148,'del suo colore','lbr','start');
+ return [380,200,s];
+},
+gomoku(){
+ const c=20,x0=20,y0=14;let s='';
+ for(let i=0;i<=9;i++){s+=`<line x1="${x0}" y1="${y0+i*c}" x2="${x0+9*c}" y2="${y0+i*c}" class="gl"/><line x1="${x0+i*c}" y1="${y0}" x2="${x0+i*c}" y2="${y0+9*c}" class="gl"/>`}
+ const C=(i,j)=>[x0+i*c+c/2,y0+j*c+c/2];
+ [[2,6],[3,5],[4,4],[5,3],[6,2]].forEach(([i,j])=>{const [x,y]=C(i,j);s+=Xm(x,y)});
+ [[3,6],[4,5],[5,5],[6,4],[4,3],[2,4]].forEach(([i,j])=>{const [x,y]=C(i,j);s+=Om(x,y)});
+ const [a,b]=C(2,6),[e,f]=C(6,2);s+=`<line x1="${a-8}" y1="${b+8}" x2="${e+8}" y2="${f-8}" style="stroke:var(--blue);stroke-width:3;opacity:.45"/>`;
+ s+=T(222,40,'Cinque in fila: vince','nm','start')+T(222,62,'Sei in fila: non vale','lb','start')+T(222,98,'Swap2: il primo segna','lb','start')+T(222,116,'2 X e 1 O, il secondo','lb','start')+T(222,134,'sceglie il colore o','lb','start')+T(222,152,'aggiunge 2 segni','lb','start');
+ return [380,200,s];
+},
+nim(){
+ let s='';
+ [1,3,5,7].forEach((n,r)=>{const y=14+r*34;for(let k=0;k<n;k++)s+=`<line x1="${22+k*16}" y1="${y}" x2="${22+k*16}" y2="${y+24}" class="ip"/>`;s+=T(160,y+18,`${n} = ${n.toString(2).padStart(3,'0')}`,'nm','start')});
+ s+=T(160,160,'XOR = 000','hr','start')+T(262,160,'chi muove perde','lb','start');
+ return [380,172,s];
+},
+bridgit(){
+ let s='';
+ const R=(i,j)=>[40+i*32,36+j*32],B=(i,j)=>[56+i*32,20+j*32];
+ const seg=(p,q,c)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" style="stroke:var(--${c});stroke-width:4;stroke-linecap:round"/>`;
+ s+=seg(R(0,2),R(1,2),'red')+seg(R(1,2),R(2,2),'red')+seg(R(2,2),R(2,3),'red')+seg(R(4,1),R(5,1),'red');
+ s+=seg(B(3,0),B(3,1),'blue')+seg(B(3,1),B(3,2),'blue')+seg(B(3,3),B(3,4),'blue')+seg(B(0,4),B(0,5),'blue');
+ for(let i=0;i<6;i++)for(let j=0;j<5;j++){const [x,y]=R(i,j);s+=`<circle cx="${x}" cy="${y}" r="5" style="fill:var(--red)"/>`}
+ for(let i=0;i<5;i++)for(let j=0;j<6;j++){const [x,y]=B(i,j);s+=`<circle cx="${x}" cy="${y}" r="5" style="fill:var(--blue)"/>`}
+ s+=T(236,70,'Rosso: collega','nm','start')+T(236,88,'sinistra e destra','lbr','start')+T(236,124,'Blu: collega','nm','start')+T(236,142,'alto e basso','lb','start');
+ return [380,200,s];
+},
+racetrack(){
+ const c=24,x0=20,y0=12,P=(x,y)=>[x0+x*c,y0+y*c];let s='';
+ for(let i=0;i<=12;i++)s+=`<line x1="${x0+i*c}" y1="${y0}" x2="${x0+i*c}" y2="${y0+8*c}" class="gl"/>`;
+ for(let j=0;j<=8;j++)s+=`<line x1="${x0}" y1="${y0+j*c}" x2="${x0+12*c}" y2="${y0+j*c}" class="gl"/>`;
+ const [ax,ay]=P(1,6),[bx,by]=P(4,5),[cx,cy]=P(7,4),[dx,dy]=P(8,3);
+ s+=`<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="ip"/><line x1="${bx}" y1="${by}" x2="${cx}" y2="${cy}" class="ip" style="stroke-dasharray:5 5;opacity:.5"/>`;
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const [x,y]=P(7+i,4+j);s+=`<circle cx="${x}" cy="${y}" r="5" style="fill:var(--paper);stroke:var(--blue);stroke-width:2"/>`}
+ s+=`<line x1="${bx}" y1="${by}" x2="${dx}" y2="${dy}" class="rp"/>`;
+ [[ax,ay],[bx,by],[dx,dy]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="5" style="fill:var(--ink)"/>`});
+ s+=T(ax,ay+22,'A','hd')+T(bx,by+24,'B','hd')+T(cx,cy+46,'C','hb')+T(dx+14,dy-8,'D','hr');
+ return [328,212,s];
+},
+blotto(){
+ const A=[5,18,25,51,1],B=[20,20,20,20,20];let s=T(10,22,'Campo','nm','start');
+ for(let i=0;i<5;i++){const x=92+i*58;s+=T(x+24,22,'C'+(i+1)+' · '+(i+1),'nm');const wa=A[i]>B[i];s+=box(x,32,48,26,wa?tint('blue'):'')+T(x+24,50,A[i],'nm')+box(x,64,48,26,!wa?tint('red'):'')+T(x+24,82,B[i],'nm')}
+ s+=T(10,50,'Anna','hb','start')+T(10,82,'Bruno','hr','start');
+ s+=T(10,118,'Anna vince C3 e C4: 7 punti. Bruno vince C1, C2 e C5: 8 punti.','lb','start');
+ return [380,128,s];
+},
+asta(){
+ let s=card(14,18,'Q','♦')+T(32,88,'vale 12','nm');
+ [['Anna offre 30','vince la carta e paga 30','lbr'],['Bruno offre 25','secondo: paga 12 (metà)','lb'],['Carla offre 10','non paga nulla','lb']].forEach(([a,b,c],i)=>{const y=30+i*28;s+=T(84,y,a,'nm','start')+T(204,y,b,c,'start')});
+ return [380,110,s];
+},
+spia(){
+ const L=['A Sottomarino','2 Base spaziale','3 Ristorante','4 Ospedale','5 Nave pirata','6 Casinò','7 Circo','8 Aereo','9 Scuola','10 Spiaggia','J Banca','Q Treno','K Castello'];
+ let s='';
+ L.forEach((t,i)=>{const col=i<7?0:1,row=i<7?i:i-7;s+=T(10+col*118,22+row*20,t,i===4?'lbr':'lb','start')});
+ s+=card(258,26,'5','♣','',.85)+card(286,26,'5','♥','',.85)+joker(314,26,true,.85);
+ s+=T(300,94,'tutti alla Nave pirata…','lb')+T(300,112,'tranne la spia','lbr');
+ return [380,160,s];
+},
+parole(){
+ const G=['CASO','RNET','IELA','MOTR'];const c=34,x0=14,y0=14;let s='';
+ const path=[[0,0],[1,0],[1,1],[2,1]];
+ s+=`<polyline points="${path.map(([i,j])=>`${x0+i*c+c/2},${y0+j*c+c/2}`).join(' ')}" style="fill:none;stroke:var(--red);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.25"/>`;
+ G.forEach((r,j)=>r.split('').forEach((ch,i)=>{s+=`<rect x="${x0+i*c+2}" y="${y0+j*c+2}" width="${c-4}" height="${c-4}" rx="5" style="fill:none;stroke:var(--line);stroke-width:1.5"/>`+T(x0+i*c+c/2,y0+j*c+c/2+6,ch,'hd')}));
+ s+=T(x0+2*c,y0+4*c+18,'Boggle: CANE','lb');
+ s+=T(178,34,'Jotto','hd','start')+T(178,60,'Segreta: PORTA','nm','start')+T(178,84,'Prova: TRENO → 3','nm','start')+T(178,104,'(T, R, O in comune)','lb','start');
+ return [380,180,s];
+},
+birocalcio(){
+ let s=`<rect x="14" y="20" width="190" height="120" rx="6" class="box"/><line x1="109" y1="20" x2="109" y2="140" class="gl" style="stroke:var(--ink)"/><circle cx="109" cy="80" r="18" class="gl" style="stroke:var(--ink)"/><rect x="6" y="60" width="8" height="40" style="fill:var(--red)"/><rect x="204" y="60" width="8" height="40" style="fill:var(--blue)"/>`;
+ s+=`<polyline points="109,80 140,58 168,92 196,74" class="bp" style="stroke-width:2.5"/>`;
+ const B=['testa','busto','gambe','piedi'];
+ B.forEach((t,i)=>{const y=20+i*30;s+=`<rect x="240" y="${y}" width="120" height="30" class="cell"/>`+T(300,y+20,t,'lb')});
+ s+=T(300,152,'Frankenstein: si piega','lb')+T(109,158,'Birocalcio: la scia della penna','lb');
+ return [380,168,s];
+},
+cappello(){
+ const R=[['Round 1','descrivi'],['Round 2','una parola'],['Round 3','solo mimo']];let s='';
+ R.forEach(([a,b],i)=>{const x=14+i*124;s+=box(x,18,104,66)+T(x+52,44,a,'hd')+T(x+52,68,b,'lb');if(i<2)s+=`<path d="M${x+108} 51H${x+120}" class="bp"/>`});
+ s+=T(190,112,'gli stessi foglietti in tutti e tre i round','lbr');
+ return [380,124,s];
+},
+memory(){
+ let s='';
+ for(let r=0;r<4;r++)for(let c=0;c<5;c++){const x=10+c*36,y=10+r*46;if(r===1&&c===1)s+=card(x,y,'7','♥','',.8);else if(r===2&&c===3)s+=card(x,y,'7','♦','',.8);else s+=`<g transform="translate(${x},${y}) scale(.8)"><rect class="cd bk" width="36" height="50" rx="5"/><rect x="5" y="5" width="26" height="40" rx="3" class="bkin"/></g>`}
+ s+=hl(43,53,35,46)+hl(115,99,35,46);
+ s+=T(208,60,'Coppia: stesso valore','nm','start')+T(208,80,'e stesso colore','nm','start')+T(208,112,'7♥ con 7♦:','lbr','start')+T(208,130,'prendi e rigiochi','lb','start');
+ return [380,196,s];
+},
+kim(){
+ let s=`<rect x="14" y="14" width="200" height="130" rx="14" class="cell" style="stroke:var(--ink)"/>`;
+ s+=`<circle cx="50" cy="48" r="14" class="coin"/><circle cx="82" cy="52" r="10" class="coin"/>`+die(120,34,5,28)+card(166,26,'A','♠','',.7);
+ s+=`<rect x="34" y="96" width="70" height="10" rx="5" style="fill:var(--blue)"/><circle cx="140" cy="102" r="10" class="cell" style="stroke:var(--ink)"/><line x1="150" y1="102" x2="176" y2="102" class="ip"/><rect x="188" y="88" width="16" height="28" rx="4" class="slot"/>`+T(196,108,'?','hr');
+ s+=T(234,50,'Un minuto per','nm','start')+T(234,70,'guardare, poi si copre','nm','start')+T(234,110,'«Cosa manca?»','hr','start');
+ return [380,156,s];
+},
+golf(){
+ let s=back(20,14)+back(64,14)+card(20,72,'4','♣')+card(64,72,'K','♠');
+ s+=T(60,140,'viste una volta','lb');
+ s+=back(170,40)+card(214,40,'9','♥')+T(188,108,'mazzo','lb')+T(232,108,'scarti','lb');
+ s+=T(296,56,'K = 0','hr','start')+T(296,76,'J, Q = 10','lb','start')+T(296,96,'A = 1','lb','start');
+ return [380,152,s];
+},
+thegame(){
+ const P=[['↑ da 0','17','4♦'],['↑ da 0','30','4♥'],['↓ da 53','41','2♠'],['↓ da 53','22','9♦']];let s='';
+ P.forEach(([h,n,cv],i)=>{const x=10+i*92;s+=box(x,14,84,74)+T(x+42,34,h,i<2?'lb':'lbr')+T(x+42,64,n,'hd')+T(x+42,82,cv,'lb')});
+ s+=T(10,114,'Trucco all\'indietro: sulla pila che mostra 22 puoi giocare il 35 (9♥)','lb','start');
+ return [380,124,s];
+},
+loveletter(){
+ const C=[['A','♠','Guardia ×5'],['2','♥','Prete ×2'],['3','♣','Barone ×2'],['4','♦','Ancella ×2'],['5','♠','Principe ×2'],['6','♥','Re'],['7','♣','Contessa'],['8','♦','Principessa']];let s='';
+ C.forEach(([v,su,n],i)=>{const r=i<4?0:1,cx=50+(i%4)*92,y=8+r*90;s+=card(cx-18,y,v,su)+T(cx,y+68,n,'nm')});
+ return [380,176,s];
+},
+ohhell(){
+ const R=[['G1','2'],['G2','0'],['G3','1'],['Mazziere','non 1']];let s=T(10,18,'Mano da 4 carte: le dichiarazioni','nm','start');
+ R.forEach(([a,b],i)=>{const y=30+i*26;s+=T(14,y+16,a,i===3?'lbr':'lb','start')+box(100,y,70,22,i===3?tint('red'):'')+T(135,y+16,b,i===3?'lbr':'nm')});
+ s+=T(200,56,'Somma = 3: il mazziere','lb','start')+T(200,74,'non può dire 1','lbr','start')+T(200,108,'Esatta: 10 + prese','nm','start')+T(200,128,'Sbagliata: 0','lb','start');
+ return [380,140,s];
+},
+fox(){
+ const C=[['A','Cigno','se perdi, esci tu'],['3','Volpe','cambia il decreto'],['5','Taglialegna','pesca e scarta'],['7','Tesoro','+1 punto'],['9','Strega','fa da briscola'],['J','Monarca','risposta forzata']];let s='';
+ C.forEach(([v,n,e],i)=>{const r=i<3?0:1,cx=62+(i%3)*128,y=8+r*100;s+=card(cx-18,y,v,'♥')+T(cx,y+70,n,'nm')+T(cx,y+88,e)});
+ return [380,200,s];
+},
+scopa(){
+ let s=T(10,18,'In tavola','nm','start')+card(14,28,'2','♣')+card(56,28,'5','♠')+card(98,28,'K','♥')+T(116,96,'vale 10','lb');
+ s+=T(214,18,'Giochi','nm','start')+card(214,28,'7','♦')+T(232,96,'settebello','lbr');
+ s+=T(266,50,'prendi 2 + 5','hr','start');
+ return [380,106,s];
+},
+liarspoker(){
+ let s=`<rect x="14" y="14" width="250" height="96" rx="8" class="cell" style="stroke:var(--ink)"/>`+T(34,44,'20','hd','start')+`<circle cx="214" cy="50" r="22" class="slot"/>`;
+ const D='47703719'.split('');D.forEach((d,i)=>{s+=T(54+i*24,92,d,d==='7'?'hr':'hd')});
+ s+=T(284,52,'«Cinque 7»','hr','start')+T(284,74,'su tutte le','lb','start')+T(284,92,'banconote','lb','start');
+ return [380,122,s];
+},
+ship(){
+ const D=[[6,'nave'],[5,'capitano'],[4,'equipaggio'],[3,'carico'],[6,'carico']];let s='';
+ D.forEach(([n,l],i)=>{const x=20+i*70;s+=die(x,14,n,34)+T(x+17,70,l,i<3?'lb':'lbr')});
+ s+=T(10,100,'Punteggio del carico: 3 + 6 = 9','hr','start');
+ return [380,112,s];
+},
+hex(){
+ const r=11,w=Math.sqrt(3)*r,x0=24,y0=16,C=(c,row)=>[x0+c*w+row*w/2+w/2,y0+row*1.5*r+r];
+ const hexp=(cx,cy)=>[...Array(6)].map((_,k)=>{const a=(60*k-90)*Math.PI/180;return `${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`}).join(' ');
+ const red=['3,0','3,1','2,2','2,3','2,4','1,5','1,6'],blue=['4,2','5,1','3,3','4,4','0,3','5,4'];let s='';
+ for(let row=0;row<7;row++)for(let c=0;c<7;c++){const [x,y]=C(c,row),k=c+','+row;const st=red.includes(k)?'fill:var(--red)':blue.includes(k)?'fill:var(--blue)':'fill:var(--paper)';s+=`<polygon points="${hexp(x,y)}" style="${st};stroke:var(--line);stroke-width:1.2"/>`}
+ const [a1,b1]=C(0,0),[a2]=C(6,0),[c1,d1]=C(0,6),[c2]=C(6,6);
+ s+=`<line x1="${a1-8}" y1="${b1-r-5}" x2="${a2+8}" y2="${b1-r-5}" style="stroke:var(--red);stroke-width:4"/><line x1="${c1-8}" y1="${d1+r+5}" x2="${c2+8}" y2="${d1+r+5}" style="stroke:var(--red);stroke-width:4"/>`;
+ s+=T(250,60,'Rosso: alto e basso','lbr','start')+T(250,80,'Blu: i due lati','lb','start')+T(250,98,'obliqui','lb','start')+T(250,132,'Nessun pareggio','nm','start');
+ return [380,150,s];
+},
+ultimate(){
+ const c=18,g=8,x0=14,y0=14;let s='';
+ const O=(B,b)=>[x0+B*(3*c+g),y0+b*(3*c+g)];
+ for(let B=0;B<3;B++)for(let b=0;b<3;b++){const [x,y]=O(B,b);for(let i=1;i<3;i++)s+=`<line x1="${x+i*c}" y1="${y}" x2="${x+i*c}" y2="${y+3*c}" class="gl" style="stroke:var(--ink)"/><line x1="${x}" y1="${y+i*c}" x2="${x+3*c}" y2="${y+i*c}" class="gl" style="stroke:var(--ink)"/>`}
+ const m=(B,b,i,j,t)=>{const [x,y]=O(B,b),cx=x+i*c+c/2,cy=y+j*c+c/2;return t==='x'?Xm(cx,cy,5):Om(cx,cy,5)};
+ s+=m(0,0,0,0,'x')+m(0,0,1,1,'x')+m(0,0,2,2,'x')+m(1,1,2,0,'o')+m(2,0,1,1,'o')+m(1,2,0,0,'x')+m(2,2,1,2,'o');
+ const [ox,oy]=O(0,0);s+=Xm(ox+27,oy+27,24,'var(--blue)');
+ const [hx,hy]=O(2,0);s+=hl(hx-4,hy-4,3*c+8,3*c+8);
+ s+=T(208,40,'L\'O giocato in alto','lb','start')+T(208,58,'a destra nel tris','lb','start')+T(208,76,'centrale manda la X','lb','start')+T(208,94,'nel tris in alto a destra','lbr','start')+T(208,140,'Il tris in alto a','lb','start')+T(208,158,'sinistra è già della X','lb','start');
+ return [380,200,s];
+},
+ghost(){
+ let s='';
+ ['P','O','R','T','?'].forEach((l,i)=>{s+=box(14+i*46,14,38,44,i===4?tint('red'):'')+T(33+i*46,44,l,i===4?'hr':'hd')});
+ s+=T(250,34,'Con la A si chiude','lb','start')+T(250,52,'PORTA: si perde','lbr','start');
+ s+=T(14,92,'Penalità:','nm','start');'SPETTRO'.split('').forEach((l,i)=>{s+=T(96+i*22,92,l,i<2?'hr':'lb')});
+ return [380,104,s];
+},
+codenames(){
+ const W=['PIANTA','RETE','CELLA','ONDA','CODA','PESCA','LAMA','BANCO','VELA','ROSA','CARTA','MOLLA','PASTA','LINEA','PORTO','CAPO','FONDO','STELLA','TAVOLA','CANNA','BOTTE','SOLE','RAGGIO','CHIAVE','PALLA'];
+ const K='rbnrbnbrrnbrnbrnbrnrbanbr';const cw=72,ch=30;let s='';
+ W.forEach((w,k)=>{const i=k%5,j=Math.floor(k/5),t=K[k],x=10+i*cw,y=10+j*ch;const st=t==='r'?tint('red'):t==='b'?tint('blue'):t==='a'?'fill:var(--ink)':'';s+=`<rect x="${x+2}" y="${y+2}" width="${cw-4}" height="${ch-4}" rx="5" class="cell" style="${st}"/>`+(t==='a'?'':T(x+cw/2,y+20,w,'lb'));if(t==='a')s+=`<text x="${x+cw/2}" y="${y+20}" text-anchor="middle" style="font:700 14px 'Source Sans 3',sans-serif;fill:var(--bg)">${w}</text>`});
+ s+=T(10,186,'Indizio: «Mare, 2» → ONDA e VELA','nm','start');
+ return [380,196,s];
+},
+twenty(){
+ const R=['Tutto ciò che esiste','È un animale? Sì','Vive in acqua? No','Più grande di un cane? Sì','Ha le strisce? Sì'];let s='';
+ R.forEach((t,k)=>{const y=10+k*34,w=340/2**k;s+=T(14,y+12,t,'lb','start')+`<rect x="14" y="${y+18}" width="${w}" height="9" rx="4" style="fill:var(--${k===4?'red':'blue'})"/>`});
+ s+=T(14,196,'20 domande: circa un milione di possibilità','nm','start');
+ return [380,206,s];
+}
+});
