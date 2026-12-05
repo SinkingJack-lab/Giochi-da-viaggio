@@ -1,6 +1,6 @@
 # Giochi da Viaggio
 
-App offline (PWA) con 53 giochi portatili per carte, dadi, carta e penna: regole passo passo, schemi illustrati e varianti per bambini.
+App offline (PWA) con 64 giochi portatili per carte, dadi, carta e penna: regole passo passo, schemi illustrati e varianti per bambini.
 
 App: https://sinkingjack-lab.github.io/Giochi-da-viaggio/
 

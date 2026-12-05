@@ -1,7 +1,7 @@
 {
   "name": "Giochi da Viaggio",
   "short_name": "Giochi",
-  "description": "53 giochi con un mazzo di carte, qualche dado, carta e penna",
+  "description": "64 giochi con un mazzo di carte, qualche dado, carta e penna",
   "lang": "it",
   "start_url": "./",
   "scope": "./",

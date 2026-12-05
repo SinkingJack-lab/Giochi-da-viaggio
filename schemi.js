@@ -447,3 +447,95 @@ twenty(){
  return [380,206,s];
 }
 });
+
+/* ---------- schemi del blocco 6 (giochi 54–64) ---------- */
+Object.assign(DRAW,{
+crew(){
+ let s=T(10,16,'Compiti','nm','start');
+ s+=card(14,26,'5','♥','',.9)+T(30,90,'Anna','lb')+card(60,26,'3','♣','',.9)+T(76,90,'Bruno','lb');
+ s+=T(150,16,'La presa','nm','start');
+ [['2','♥','Bruno esce'],['5','♥','Carla'],['9','♥','Anna vince'],['6','♥','Dario']].forEach(([v,su,l],i)=>{const x=150+i*56;s+=card(x,26,v,su)+T(x+18,94,l,i===2?'lbr':'lb')});
+ s+=hl(258,22,44,58);
+ s+=T(10,124,'Razzi (briscole): J♣ 1 · J♦ 2 · J♥ 3 · J♠ 4','nm','start')+T(10,146,'Compito riuscito: Anna prende la presa con il 5♥','lbr','start');
+ return [380,158,s];
+},
+coda(){
+ let s=T(10,16,'Fila di Bruno: coperta, in ordine crescente','nm','start');
+ s+=back(14,26)+card(58,26,'3','♠')+back(102,26)+back(146,26)+back(190,26)+hl(98,22,44,58)+T(120,98,'«È un 5 rosso?»','lbr');
+ s+=T(10,128,'La tua fila (la vedi solo tu)','nm','start');
+ [['A','♠'],['4','♠'],['4','♥'],['9','♠'],['Q','♥']].forEach(([v,su],i)=>{s+=card(14+i*34,138,v,su,'',.85)});
+ s+=T(200,168,'a parità di valore,','lb','start')+T(200,186,'la nera va a sinistra','lb','start');
+ return [380,196,s];
+},
+scarafaggi(){
+ let s=T(14,32,'Anna','hd','start')+back(70,12)+`<path d="M114 37H200" class="bp"/><path d="M194 31l8 6-8 6" class="bp"/>`+T(157,26,'«È un 7»','hr')+T(214,32,'Bruno','hd','start');
+ s+=T(214,54,'«Vero!» o «Falso!»','nm','start')+T(214,72,'oppure guarda e passa','lb','start')+T(214,88,'a un altro giocatore','lb','start');
+ s+=T(14,110,'Davanti ad Anna','nm','start');
+ [['7','♣'],['7','♥'],['7','♠']].forEach(([v,su],i)=>{s+=card(14+i*34,118,v,su,'',.85)});
+ s+=T(130,150,'al quarto 7 perde','lbr','start');
+ return [380,170,s];
+},
+presidente(){
+ let s=T(10,16,'Dal più basso al più alto →','nm','start');
+ ['3','4','5','6','7','8','9','10','J','Q','K','A','2'].forEach((r,i)=>{s+=T(20+i*27,40,r,i===12?'hr':'hd')});
+ s+=card(14,58,'8','♣','',.8)+card(38,58,'8','♥','',.8)+`<path d="M78 78H104" class="bp"/><path d="M98 72l8 6-8 6" class="bp"/>`+card(112,58,'K','♠','',.8)+card(136,58,'K','♦','',.8);
+ s+=T(90,118,'coppia contro coppia','lb');
+ s+=T(214,72,'Schiavo → Presidente:','nm','start')+T(214,90,'la sua carta più alta','lb','start')+T(214,112,'Presidente → Schiavo:','nm','start')+T(214,130,'una carta a scelta','lb','start');
+ return [380,140,s];
+},
+tressette(){
+ const V=[['3','⅓'],['2','⅓'],['A','1'],['K','⅓'],['Q','⅓'],['J','⅓'],['7','0'],['6','0'],['5','0'],['4','0']];
+ let s=T(10,16,'Dalla più forte alla più debole →','nm','start');
+ V.forEach(([v,p],i)=>{const x=10+i*36;s+=card(x,26,v,'♠','',.8)+T(x+14,84,p,p==='0'?'lb':'hb')});
+ s+=T(10,112,'«Busso»: gioca la tua più alta di questo seme','lb','start')+T(10,130,'«Volo»: non ho altre carte di questo seme','lb','start')+T(10,148,'«Striscio»: ho ancora carte basse di questo seme','lb','start');
+ return [380,158,s];
+},
+ossa(){
+ const c=30,G=(x0,y0,cols)=>{let t='';for(let i=0;i<3;i++)for(let j=0;j<3;j++)t+=`<rect x="${x0+i*c}" y="${y0+j*c}" width="${c}" height="${c}" class="cell"/>`;cols.forEach((col,i)=>col.forEach((n,j)=>{if(n)t+=die(x0+i*c+3,y0+j*c+3,n,24)}));return t};
+ let s=T(10,34,'Bruno','hd','start')+G(110,10,[[4,4,0],[6,0,0],[1,3,0]])+T(10,150,'Tu','hd','start')+G(110,120,[[4,0,0],[5,5,0],[2,0,0]]);
+ s+=hl(108,118,34,34);
+ [[110,10],[110,40]].forEach(([x,y])=>{s+=`<line x1="${x+4}" y1="${y+4}" x2="${x+26}" y2="${y+26}" class="x"/><line x1="${x+26}" y1="${y+4}" x2="${x+4}" y2="${y+26}" class="x"/>`});
+ s+=`<path d="M125 116V104" class="rp"/>`;
+ s+=T(224,36,'Il tuo 4 cancella','nm','start')+T(224,54,'i due 4 di Bruno','lbr','start')+T(224,72,'nella colonna di fronte','lb','start')+T(224,150,'Due 5 nella stessa','nm','start')+T(224,168,'colonna: 10 × 2 = 20','lb','start');
+ return [380,214,s];
+},
+calcio(){
+ const g=16,x0=30,y0=24,P=(i,j)=>[x0+i*g,y0+j*g];let s='';
+ for(let i=0;i<=8;i++)for(let j=0;j<=10;j++){const [x,y]=P(i,j);s+=`<circle cx="${x}" cy="${y}" r="1.6" class="pip"/>`}
+ s+=`<rect x="${x0}" y="${y0}" width="${8*g}" height="${10*g}" class="box"/><rect x="${x0+3*g}" y="${y0-g}" width="${2*g}" height="${g}" style="fill:none;stroke:var(--blue);stroke-width:2"/><rect x="${x0+3*g}" y="${y0+10*g}" width="${2*g}" height="${g}" style="fill:none;stroke:var(--red);stroke-width:2"/>`;
+ const L=(a,b,c)=>{const [x1,y1]=P(...a),[x2,y2]=P(...b);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--${c});stroke-width:2.6;stroke-linecap:round"/>`};
+ s+=L([4,5],[5,4],'red')+L([5,4],[4,4],'blue')+L([4,4],[4,5],'red')+L([4,5],[3,4],'red');
+ const [cx,cy]=P(4,5);s+=`<circle cx="${cx}" cy="${cy}" r="5" style="fill:var(--note);stroke:var(--ink);stroke-width:1.5"/>`;
+ const [bx,by]=P(3,4);s+=`<circle cx="${bx}" cy="${by}" r="5" style="fill:var(--ink)"/>`;
+ s+=T(200,44,'Una linea per mossa,','nm','start')+T(200,62,'anche in diagonale','lb','start')+T(200,96,'Su un punto già toccato','nm','start')+T(200,114,'o sul bordo: rimbalzo,','lb','start')+T(200,132,'e muovi ancora','lbr','start')+T(200,166,'Il rosso attacca la porta blu','lb','start');
+ return [380,212,s];
+},
+domineering(){
+ const c=26,x0=20,y0=14;let s='';
+ for(let i=0;i<6;i++)for(let j=0;j<6;j++)s+=`<rect x="${x0+i*c}" y="${y0+j*c}" width="${c}" height="${c}" class="cell"/>`;
+ const D=(i,j,v)=>`<rect x="${x0+i*c+3}" y="${y0+j*c+3}" width="${v?c-6:2*c-6}" height="${v?2*c-6:c-6}" rx="5" style="fill:var(--${v?'blue':'red'});opacity:.8"/>`;
+ s+=D(0,0,1)+D(2,1,1)+D(4,3,1)+D(1,4,1)+D(1,0,0)+D(3,2,0)+D(2,5,0)+D(3,0,0);
+ s+=T(200,50,'Blu: solo in verticale','nm','start')+T(200,72,'Rosso: solo in orizzontale','lbr','start')+T(200,112,'Chi non può più','nm','start')+T(200,130,'giocare perde','nm','start');
+ return [380,180,s];
+},
+dizionario(){
+ let s=T(10,22,'ZIGOLO','hd','start')+T(90,22,'sostantivo maschile','lb','start');
+ const R=[['A','Piccolo uccello dei campi','II',1],['B','Attrezzo del calzolaio','III',0],['C','Ballo popolare ligure','I',0]];
+ R.forEach(([l,t,v,ok],i)=>{const y=36+i*34;s+=box(10,y,300,26,ok?tint('blue'):'')+T(20,y+18,l+' · '+t,'nm','start')+T(340,y+19,v,'hr')});
+ s+=T(10,154,'A è la vera: 1 punto a chi l\'ha votata.','lb','start')+T(10,172,'Chi ha scritto B prende 3 punti, uno per voto.','lb','start');
+ return [380,182,s];
+},
+contatto(){
+ let s='';
+ 'PARETE'.split('').forEach((l,i)=>{s+=box(10+i*36,12,30,36,i<2?tint('blue'):'')+(i<2?T(25+i*36,37,l,'hd'):'')});
+ s+=T(236,36,'parola segreta','lb','start');
+ s+=T(10,74,'Indizio: «Ci stanno i colori del pittore»','nm','start')+T(10,98,'«Contatto!» 5, 4, 3, 2, 1… «PALETTA!»','hb','start')+T(10,122,'Il difensore non l\'ha bloccata: rivela la R','lbr','start');
+ return [380,134,s];
+},
+valigia(){
+ let s=T(10,16,'«Ho fatto la valigia e ci ho messo…»','nm','start');
+ s+=`<rect x="14" y="44" width="120" height="78" rx="12" class="cell" style="stroke:var(--ink);stroke-width:2"/><path d="M54 44V32h40v12" style="fill:none;stroke:var(--ink);stroke-width:3"/><line x1="14" y1="70" x2="134" y2="70" class="gl" style="stroke:var(--ink)"/>`;
+ ['A · un asciugamano','B · una borraccia','C · un cappello','D · …?'].forEach((t,i)=>{s+=T(160,50+i*22,t,i===3?'hr':'nm','start')});
+ return [380,134,s];
+}
+});
