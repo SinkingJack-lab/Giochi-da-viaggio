@@ -31,7 +31,7 @@ GV.add({
   {h:'Golf a 4 carte: preparazione',li:['4 carte coperte a testa, disposte in quadrato. Il resto è il mazzo; la prima carta girata apre gli scarti.','Ognuno guarda una sola volta le due carte più vicine a sé.']},
   {h:'Il turno',li:['Peschi dal mazzo o dagli scarti, oppure bussi.','Con la carta pescata sostituisci una carta della tua griglia senza guardarla prima, e scarti quella sostituita. Devi ricordare cosa hai messo.','La carta pescata dal mazzo puoi anche scartarla subito; quella presa dagli scarti deve entrare nella griglia.','Se bussi, ogni altro giocatore fa un ultimo turno e poi si contano i punti.']},
   {h:'Punteggio',li:['Carte numerali al loro valore (A = 1), Fante e Donna 10, Re 0.','Variante: due carte uguali sulla stessa riga o colonna valgono 0.','Se chi ha bussato non ha il punteggio più basso, prende 10 punti di penalità.']},
-  {h:'Golf a 6 carte',li:['Griglia 2×3 coperta; all\'inizio si girano 2 carte a scelta. Le carte sostituite vanno scoperte.','La mano finisce quando qualcuno ha tutte e 6 le carte scoperte; gli altri fanno un ultimo turno.','Due carte uguali nella stessa colonna valgono 0.']}
+  {h:'Golf a 6 carte',li:['Griglia 2×3 coperta; all\'inizio si girano 2 carte a scelta. Le carte sostituite vanno scoperte.','La mano finisce quando qualcuno ha tutte e 6 le carte scoperte; gli altri fanno un ultimo turno.','Due carte uguali nella stessa colonna valgono 0. Nel Golf a 6 carte il 2 vale −2.']}
  ],
  kids:{age:'Dai 7 anni',t:'Golf con aiuto',li:['Golf a 4 carte, ma le due carte viste all\'inizio si tengono in mano e si possono riguardare.','Niente penalità per chi bussa.','5 buche invece di 9.']},
  tip:'Un Re vale oro: tienilo sempre. Bussa quando la tua griglia vale meno di circa 10 e sospetti che gli altri abbiano ancora carte alte nascoste.'
@@ -55,7 +55,7 @@ GV.add({
  desc:'Adattamento di Love Letter di Seiji Kanai (2012). Ognuno ha in mano una sola carta, un personaggio della corte: a ogni turno ne pesca una seconda e ne gioca una, cercando di eliminare gli altri o di restare con la carta più alta.',
  schema:'loveletter',cap:'Gli otto personaggi: il numero della carta è il valore del personaggio. Le 5 Guardie sono i 4 Assi più un Jolly.',
  sec:[
-  {h:'I personaggi',li:['Ogni carta va scartata scoperta, e il suo effetto si applica quando la scarti.'],tb:{h:['Carta','Personaggio','Effetto'],r:[['A (×4) + Jolly','Guardia','Nomini un avversario e un valore diverso da 1: se ce l\'ha, è eliminato'],['2 (×2)','Prete','Guardi in segreto la mano di un avversario'],['3 (×2)','Barone','Confrontate le mani in segreto: il valore più basso è eliminato'],['4 (×2)','Ancella','Fino al tuo prossimo turno nessuno può sceglierti'],['5 (×2)','Principe','Un giocatore, anche tu, scarta la mano e ripesca; se scarta la Principessa è eliminato'],['6','Re','Scambi la mano con un avversario'],['7','Contessa','Devi scartarla se hai anche il Re o un Principe'],['8','Principessa','Se la scarti, sei eliminato']]}},
+  {h:'I personaggi',li:['Ogni carta va scartata scoperta, e il suo effetto si applica quando la scarti.'],tb:{h:['Carta','Personaggio','Effetto'],r:[['A (×4) + Jolly','Guardia','Nomini un avversario e un valore diverso da 1: se ce l\'ha, è eliminato'],['2 (×2)','Prete','Guardi in segreto la mano di un avversario'],['3 (×2)','Barone','Confrontate le mani in segreto: il valore più basso è eliminato'],['4 (×2)','Ancella','Fino al tuo prossimo turno nessuno può sceglierti'],['5 (×2)','Principe','Un giocatore, anche tu, scarta la mano e ripesca (a mazzo finito prende la carta messa da parte); se scarta la Principessa è eliminato'],['6','Re','Scambi la mano con un avversario'],['7','Contessa','Devi scartarla se hai anche il Re o un Principe'],['8','Principessa','Se la scarti, sei eliminato']]}},
   {h:'Il round',li:['Si mette da parte una carta coperta (in 2 giocatori anche 3 scoperte) e si dà una carta a testa.','Al tuo turno peschi, hai 2 carte, ne scarti una scoperta e ne applichi l\'effetto. Gli scarti restano visibili.','Il round finisce quando resta un solo giocatore, oppure quando il mazzo finisce: allora vince la carta più alta (in parità, la somma più alta degli scarti).']},
   {h:'La partita',li:['Chi vince il round prende un segnalino d\'affetto.','Si vince con 7 segnalini in 2 giocatori, 5 in 3, 4 in 4.']}
  ],
@@ -136,7 +136,7 @@ GV.add({
  tip:'Il «ponte»: due tue caselle a distanza di un salto con due caselle libere in mezzo sono già collegate, perché se l\'avversario ne occupa una tu prendi l\'altra.'
 },
 50:{
- meta:{g:'2',m:'Carta e 2 penne',diff:'Media',dur:'10–15 min',kid:'Sì, dagli 8 anni',mec:'Pianificazione su due livelli'},
+ meta:{g:'2',m:'Carta e 2 penne',diff:'Media',dur:'10–15 min',kid:'Sì, dagli 8 anni; con il tris di tris libero dai 7',mec:'Pianificazione su due livelli'},
  desc:'Una variante del tris resa popolare nel 2013 da Ben Orlin sul blog Math with Bad Drawings. Ogni casella del tris grande contiene un tris piccolo, e dove giochi decide dove dovrà giocare l\'avversario.',
  schema:'ultimate',cap:'La casella in cui si gioca dentro un tris piccolo indica in quale tris piccolo dovrà giocare l\'avversario.',
  sec:[

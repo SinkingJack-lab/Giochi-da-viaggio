@@ -26,7 +26,7 @@ GV.add({
  rev:'Il numero di colpi legato al valore delle navi è la variante del compendio. Nel Salvo classico si spara un colpo per ogni nave ancora a galla.'
 },
 25:{
- meta:{g:'2',m:'Foglio, 2 penne di colore diverso',diff:'Media',dur:'5–10 min',kid:'Sì, dagli 8 anni',mec:'Teoria dei grafi'},
+ meta:{g:'2',m:'Foglio, 2 penne di colore diverso',diff:'Media',dur:'5–10 min',kid:'Sì, dagli 8 anni; con il Sim lento dai 7',mec:'Teoria dei grafi'},
  desc:'Inventato nel 1969 dal crittografo Gustavus Simmons. Sei punti, quindici segmenti possibili e una sola regola: non chiudere un triangolo del proprio colore. Il teorema di Ramsey garantisce che qualcuno lo farà.',
  schema:'sim',cap:'Il rosso ha già due lati di un triangolo: se chiudesse la linea tratteggiata, perderebbe.',
  sec:[
@@ -38,7 +38,7 @@ GV.add({
  rev:'Il compendio indicava una durata fino a 25 minuti: una partita di Sim dura al massimo 15 mosse.'
 },
 26:{
- meta:{g:'2',m:'Foglio a quadretti (15×15), 2 penne',diff:'Media',dur:'10–25 min',kid:'Sì, dai 7 anni',mec:'Allineamento'},
+ meta:{g:'2',m:'Foglio a quadretti (15×15), 2 penne',diff:'Media',dur:'10–25 min',kid:'Sì, dai 7 anni; con Quattro in fila dai 6',mec:'Allineamento'},
  desc:'Il «cinque in fila» giapponese, giocato su carta da generazioni. La regola di apertura Swap2, usata nei tornei, toglie al primo giocatore il vantaggio che altrimenti lo renderebbe imbattibile.',
  schema:'gomoku',cap:'Cinque X in diagonale: la partita è vinta. Le O non sono riuscite a bloccare per tempo.',
  sec:[
@@ -49,7 +49,7 @@ GV.add({
  tip:'Una fila di tre aperta ai due lati va bloccata subito, una di quattro è già perduta. Crea minacce doppie: due file di tre che si incrociano su una casella vuota.'
 },
 27:{
- meta:{g:'2',m:'Carta e penna, oppure monete o fiammiferi',diff:'Alta: algebra binaria',dur:'5–15 min',kid:'Sì, dai 7 anni',mec:'Gioco imparziale'},
+ meta:{g:'2',m:'Carta e penna, oppure monete o fiammiferi',diff:'Alta: algebra binaria',dur:'5–15 min',kid:'Sì, dai 7 anni; con il Nim delle monete dai 6',mec:'Gioco imparziale'},
  desc:'Il gioco matematico per eccellenza: Charles Bouton ne pubblicò la soluzione completa nel 1901, ed è diventato famoso con il film L\'anno scorso a Marienbad. Con le righe da 1, 3, 5 e 7 stanghette chi sa contare in binario vince sempre.',
  schema:'nim',cap:'Le quattro righe scritte in binario: ogni potenza di 2 compare un numero pari di volte, quindi la somma XOR è zero e chi deve muovere perde.',
  sec:[
@@ -60,7 +60,7 @@ GV.add({
  tip:'Se tocca a te da una posizione con XOR zero, fai mosse piccole: allunghi la partita e dai all\'avversario più occasioni di sbagliare.'
 },
 28:{
- meta:{g:'2',m:'Foglio, 2 penne di colore diverso',diff:'Media',dur:'5–15 min',kid:'Sì, dai 7 anni',mec:'Connessione, topologia'},
+ meta:{g:'2',m:'Foglio, 2 penne di colore diverso',diff:'Media',dur:'5–15 min',kid:'Sì, dai 7 anni; con Ponti piccoli dai 6',mec:'Connessione, topologia'},
  desc:'Inventato dal matematico David Gale e presentato da Martin Gardner su Scientific American nel 1958. Due griglie di puntini intrecciate: ogni ponte tracciato blocca un ponte dell\'avversario.',
  schema:'bridgit',cap:'Il rosso collega sinistra e destra, il blu alto e basso. Ogni ponte attraversa lo spazio dove passerebbe un ponte avversario.',
  sec:[
@@ -73,7 +73,7 @@ GV.add({
  rev:'Aggiunti attribuzione e risultato matematico: il primo giocatore vince sempre con il gioco perfetto.'
 },
 29:{
- meta:{g:'2–6',m:'Foglio a quadretti, penne colorate',diff:'Media: calcolo vettoriale',dur:'15–30 min',kid:'Dai 9 anni',mec:'Inerzia, traiettorie'},
+ meta:{g:'2–6',m:'Foglio a quadretti, penne colorate',diff:'Media: calcolo vettoriale',dur:'15–30 min',kid:'Dai 9 anni; con la pista larga dagli 8',mec:'Inerzia, traiettorie'},
  desc:'Reso celebre da Martin Gardner su Scientific American nel gennaio 1973. Su un foglio a quadretti si simula la fisica di un\'auto: velocità, frenata e sbandata in curva, tutto con gli incroci della griglia.',
  schema:'racetrack',cap:'Da A a B l\'auto si è mossa di 3 a destra e 1 in alto. Ripetendo lo spostamento si arriva al centro C; la mossa può finire su C o su uno degli 8 punti intorno. Qui il pilota sceglie D e accelera.',
  sec:[
@@ -85,7 +85,7 @@ GV.add({
  tip:'Frena in anticipo: in una curva stretta devi arrivare con una velocità di uno o due quadretti, e per perdere velocità servono tanti turni quanti ne hai usati per accelerare.'
 },
 30:{
- meta:{g:'2 o più (a coppie)',m:'Carta e penna',diff:'Media: psicologia',dur:'10–20 min',kid:'Dai 9 anni',mec:'Allocazione segreta'},
+ meta:{g:'2 o più (a coppie)',m:'Carta e penna',diff:'Media: psicologia',dur:'10–20 min',kid:'Dai 9 anni; con Tre campi dagli 8',mec:'Allocazione segreta'},
  desc:'Il problema del Colonnello Blotto fu formulato dal matematico Émile Borel nel 1921 ed è un classico della teoria dei giochi. Si distribuiscono truppe in segreto su più campi di battaglia: vince chi prevede meglio dove l\'altro concentrerà le forze.',
  schema:'blotto',cap:'Anna punta tutto su C3 e C4, Bruno si distribuisce in modo uniforme: Bruno vince 8 a 7.',
  sec:[
@@ -96,7 +96,7 @@ GV.add({
  tip:'Non esiste una distribuzione migliore in assoluto: conta prevedere l\'avversario. Regalare un campo con zero soldati libera forze per vincere tutti gli altri. Evita i numeri tondi: 21 batte 20.'
 },
 31:{
- meta:{g:'3–6',m:'Carta, penna e un mazzo',diff:'Media',dur:'10–20 min',kid:'Dai 9 anni',mec:'Asta cieca, gestione del budget'},
+ meta:{g:'3–6',m:'Carta, penna e un mazzo',diff:'Media',dur:'10–20 min',kid:'Dai 9 anni; con l\'asta semplice dagli 8',mec:'Asta cieca, gestione del budget'},
  desc:'Un\'asta segreta in dieci round con un budget unico per tutta la partita. La regola che la rende crudele: anche il secondo miglior offerente paga.',
  schema:'asta',cap:'All\'asta c\'è una Donna da 12 punti. Anna vince e paga 30; Bruno, secondo, paga comunque la metà della sua offerta.',
  sec:[
@@ -109,11 +109,11 @@ GV.add({
  rev:'Il riferimento a «QE / Fistful of Coins» del compendio non ha riscontro: la meccanica è una variante del compendio stesso.'
 },
 32:{
- meta:{g:'4–10',m:'1 mazzo, foglio con la legenda dei luoghi',diff:'Bassa',dur:'15–30 min',kid:'Sì, dagli 8 anni',mec:'Deduzione sociale'},
+ meta:{g:'4–9',m:'2 mazzi (servono fino a 8 carte uguali), foglio con la legenda dei luoghi',diff:'Bassa',dur:'15–30 min',kid:'Sì, dagli 8 anni',mec:'Deduzione sociale'},
  desc:'Ispirato a Spyfall di Alexandr Ushan (2014). Tutti conoscono il luogo segreto tranne la spia: con domande ambigue si cerca di smascherarla, senza rivelarle dove ci si trova.',
  schema:'spia',cap:'La legenda dei 13 luoghi e una distribuzione di esempio: chi ha un 5 sa di essere sulla Nave pirata, chi ha il Jolly è la spia.',
  sec:[
-  {h:'Preparazione',li:['Su un foglio visibile a tutti si scrive la legenda dei 13 luoghi, uno per valore: A Sottomarino, 2 Base spaziale, 3 Ristorante, 4 Ospedale, 5 Nave pirata, 6 Casinò, 7 Circo, 8 Aereo, 9 Scuola, 10 Spiaggia, J Banca, Q Treno, K Castello.','Per ogni valore si fa un pacchetto di carte uguali, una in meno dei giocatori (con 5 giocatori, 4 carte), e si mescolano i pacchetti coperti.','Un giocatore pesca un pacchetto senza guardarlo, aggiunge 1 Jolly, mescola e distribuisce una carta a testa.']},
+  {h:'Preparazione',li:['Su un foglio visibile a tutti si scrive la legenda dei 13 luoghi, uno per valore: A Sottomarino, 2 Base spaziale, 3 Ristorante, 4 Ospedale, 5 Nave pirata, 6 Casinò, 7 Circo, 8 Aereo, 9 Scuola, 10 Spiaggia, J Banca, Q Treno, K Castello.','Per ogni valore si fa un pacchetto di carte uguali, una in meno dei giocatori (con 5 giocatori, 4 carte; con i due mazzi del kit si arriva a 8 carte, quindi a 9 giocatori), e si mescolano i pacchetti coperti.','Un giocatore pesca un pacchetto senza guardarlo, aggiunge 1 Jolly, mescola e distribuisce una carta a testa.']},
   {h:'Il gioco',li:['Ognuno guarda la propria carta: un numero indica il luogo sulla legenda; il Jolly indica la spia, che non sa dove si trova.','Per circa 8 minuti ci si fa domande a catena, abbastanza vaghe da non svelare il luogo alla spia e abbastanza precise da riconoscere chi non lo conosce.','In qualsiasi momento si può proporre di votare un sospetto: se tutti sono d\'accordo, si scopre la sua carta.']},
   {h:'Vittoria',li:['Gli onesti vincono se smascherano la spia.','La spia vince se viene accusato un innocente, oppure se in qualsiasi momento si rivela e indovina il luogo.']}
  ],
