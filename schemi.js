@@ -152,3 +152,82 @@ doudizhu(){
  return [380,152,s];
 }
 });
+
+/* ---------- schemi del blocco 3 (giochi 12–22) ---------- */
+const hl=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" style="fill:none;stroke:var(--red);stroke-width:2.5"/>`;
+Object.assign(DRAW,{
+bourre(){
+ let s=T(10,16,'Briscola: ♠','hd','start');
+ [['9','♥','esce'],['4','♠','senza ♥: taglia'],['8','♠','deve superare'],['K','♥','risponde a ♥']].forEach(([v,su,l],i)=>{const x=20+i*100;s+=card(x,28,v,su)+T(x+18,96,l,i===2?'lbr':'lb')});
+ return [380,106,s];
+},
+gin(){
+ const G=[[10,[['7','♠'],['7','♥'],['7','♦']],'set'],[100,[['4','♣'],['5','♣'],['6','♣']],'scala'],[190,[['9','♦'],['10','♦'],['J','♦']],'scala'],[290,[['3','♠']],'deadwood: 3']];
+ let s='';
+ G.forEach(([x0,cs,l])=>{cs.forEach(([v,su],j)=>{s+=card(x0+j*24,20,v,su,'',.8)});const w=(cs.length-1)*24+29;s+=T(x0+w/2,82,l,cs.length===1?'lbr':'lb')});
+ s+=T(190,108,'Deadwood fino a 10 punti: puoi bussare','hr');
+ return [380,118,s];
+},
+ratscrew(){
+ let s=T(10,16,'Quando schiaffeggiare il mazzo','hd','start');
+ const G=[[10,[['7','♣'],['7','♥']],'coppia'],[100,[['7','♠'],['K','♦'],['7','♥']],'sandwich'],[210,[['K','♣'],['Q','♥']],'matrimonio'],[300,[['4','♠'],['6','♦']],'somma 10']];
+ G.forEach(([x0,cs,l])=>{cs.forEach(([v,su],j)=>{s+=card(x0+j*22,26,v,su,'',.8)});s+=T(x0+((cs.length-1)*22+29)/2,84,l)});
+ s+=T(10,118,'Teschi: la mano di ogni giocatore','hd','start');
+ [['2','♣'],['5','♦'],['9','♠']].forEach(([v,su],i)=>{s+=card(10+i*30,128,v,su,'',.8)});
+ s+=card(120,128,'K','♥','',.8);
+ s+=T(54,186,'tre rose')+T(134,186,'teschio','lbr');
+ return [380,196,s];
+},
+farkle(){
+ let s='';
+ [1,5,3,3,3,6].forEach((n,i)=>{s+=die(14+i*40,24,n,30)});
+ s+=hl(10,20,38,38)+hl(50,20,38,38)+hl(90,20,118,38);
+ s+=T(29,78,'100','hb')+T(69,78,'50','hb')+T(149,78,'300','hb')+T(229,78,'—');
+ s+=T(10,106,'Accantoni 450 punti: ti fermi o rilanci il dado rimasto?','lb','start');
+ return [380,116,s];
+},
+shutbox(){
+ let s='';
+ for(let n=1;n<=9;n++){const x=10+(n-1)*40,down=n===2||n===6;s+=`<rect x="${x}" y="14" width="36" height="44" rx="5" class="cell" style="${down?'fill:var(--line)':''}"/>`+T(x+18,44,n,down?'lb':'hd');if(down)s+=`<line x1="${x+6}" y1="20" x2="${x+30}" y2="52" class="x"/>`}
+ s+=die(10,74,5,28)+die(44,74,3,28)+T(84,93,'= 8: chiudi 8, oppure 5+3, 7+1, 4+3+1','nm','start');
+ return [380,112,s];
+},
+perudo(){
+ const R=[['G1',[1,4,4,2,6]],['G2',[4,3,1,5,5]],['G3',[4,6,2,2,3]]];
+ let s='';
+ R.forEach(([g,ds],r)=>{const y=12+r*36;s+=T(14,y+19,g,'nm','start');ds.forEach((n,i)=>{const x=46+i*32;s+=die(x,y,n,26);if(n===4||n===1)s+=hl(x-3,y-3,32,32)})});
+ s+=T(226,30,'Puntata: «sette 4»','nm','start')+T(226,56,'Contati: quattro 4','lb','start')+T(226,74,'+ due Paco = 6','lb','start')+T(226,102,'Ha sbagliato chi ha puntato','lbr','start');
+ return [380,120,s];
+},
+tokyo(){
+ let s=die(14,12,2,28)+die(46,12,1,28)+T(84,31,'«Tokyo!» = 21','hr','start');
+ s+=die(214,12,5,28)+die(246,12,3,28)+T(284,31,'si legge 53','nm','start');
+ s+=T(190,78,'21 › 66 › 55 › 44 › 33 › 22 › 11 › 65 › 64 › … › 31','nm');
+ s+=T(190,98,'dal più forte al più debole');
+ return [380,108,s];
+},
+yacht(){
+ const R=[['Tiro 1',[2,5,5,1,5],[1,2,4],'tieni i tre 5'],['Tiro 2',[5,5,5,4,4],[0,1,2,3,4],'full: 25 punti']];
+ let s='';
+ R.forEach(([l,ds,keep,t],r)=>{const y=10+r*42;s+=T(10,y+19,l,'nm','start');ds.forEach((n,i)=>{const x=64+i*32;s+=die(x,y,n,26);if(keep.includes(i))s+=hl(x-3,y-3,32,32)});s+=T(234,y+19,t,r?'hr':'lb','start')});
+ return [380,96,s];
+},
+zendo(){
+ const G=[[10,[3,4],'O','vero','hb'],[124,[2,6],'X','falso','hr'],[238,[5,1,1],'?','«Mondo!»','hd']];
+ let s='';
+ G.forEach(([x,ds,m,l,c])=>{const w=ds.length*34+12;s+=`<rect x="${x}" y="30" width="${w}" height="44" rx="10" class="slot"/>`;ds.forEach((n,i)=>{s+=die(x+8+i*34,38,n,28)});s+=T(x+w/2,22,m,c)+T(x+w/2,94,l)});
+ return [380,104,s];
+},
+dots(){
+ let s=T(20,16,'Puntini','hd','start')+T(230,16,'Germogli','hd','start');
+ const P=(i,j)=>[24+i*40,34+j*40];
+ const E=[[0,0,1,0],[0,0,0,1],[1,0,1,1],[0,1,1,1],[1,0,2,0],[2,1,2,2],[0,2,0,3],[1,3,2,3],[3,0,3,1],[2,2,3,2]];
+ E.forEach(([a,b,c,d],k)=>{const [x1,y1]=P(a,b),[x2,y2]=P(c,d);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${k<4?'rp':'bp'}"/>`});
+ s+=T(44,60,'G','hr');
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++){const [x,y]=P(i,j);s+=`<circle cx="${x}" cy="${y}" r="3.5" class="pip"/>`}
+ s+=`<path d="M250 110C250 50 350 50 350 110" class="bp"/><path d="M350 110C420 170 300 190 350 110" class="bp"/>`;
+ [[250,110],[350,110],[300,65],[357.5,162.5]].forEach(([x,y],i)=>{s+=`<circle cx="${x}" cy="${y}" r="5" style="fill:${i===1?'var(--ink)':'var(--paper)'};stroke:var(--ink);stroke-width:2"/>`});
+ s+=T(300,192,'il punto nero ha già 3 rami','lb');
+ return [380,200,s];
+}
+});
