@@ -54,6 +54,7 @@ a{color:var(--blue)}
   <div class="topbtns">
     <button class="btn" id="kidsBtn" aria-pressed="false">Modalità bambini</button>
     <a class="btn" href="#kit" style="text-decoration:none;display:inline-flex;align-items:center">Kit e mazzi</a>
+    <a class="btn" href="#regole" style="text-decoration:none;display:inline-flex;align-items:center">Regole generali</a>
   </div>
 </header>
 
@@ -154,6 +155,15 @@ details.more>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height
 .tip{border-left:4px solid var(--blue);padding:4px 0 4px 14px}
 .rev{font-size:14px;color:var(--soft);border:1.5px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:22px}
 .rev b{color:var(--red)}
+.obj{border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin:18px 0 0;max-width:70ch}
+.obj b{display:block;font:700 20px Kalam,cursive;color:var(--red)}
+.obj p{margin:2px 0 0;font-size:17px}
+.gl{font-size:15px;color:var(--soft);margin:14px 0 0}
+li.nuovo{background:var(--note);color:var(--noteink);border-radius:4px;padding:1px 6px;margin-left:-6px}
+.anteprima{background:var(--note);color:var(--noteink);border-radius:10px;padding:10px 14px;margin:0 0 14px;max-width:70ch}
+.anteprima b{font:700 19px Kalam,cursive}
+.gls dt{font-weight:700;margin-top:8px}
+.gls dd{margin:0 0 0 1em;max-width:66ch}
 .soon{background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:16px}
 </style>
 
@@ -164,10 +174,11 @@ details.more>summary{cursor:pointer;font-weight:600;color:var(--blue);min-height
 <script src="dati/schede-04.js"></script>
 <script src="dati/schede-05.js"></script>
 <script src="dati/schede-06.js"></script>
+<script src="dati/regole.js"></script>
 <script src="schemi.js"></script>
 <script>
 {
-/* ---------- dati: catalogo dei 53 giochi ---------- */
+/* ---------- dati: catalogo dei 64 giochi ---------- */
 const PARTS={I:{n:'Carte',c:'var(--tI)'},II:{n:'Dadi',c:'var(--tII)'},III:{n:'Carta e penna',c:'var(--tIII)'},IV:{n:'Party',c:'var(--tIV)'},V:{n:'Memoria e cooperativi',c:'var(--tV)'}};
 const TAGS={deduzione:'Deduzione',bluff:'Bluff',memoria:'Memoria',probabilita:'Probabilità',calcolo:'Calcolo',prese:'Prese',cooperativo:'Cooperativi',sociale:'Sociale',teoria:'Teoria dei giochi',astratto:'Astratti',parole:'Parole',destrezza:'Destrezza e disegno'};
 const MATS={c:'Carte',d:'Dadi',p:'Carta e penna',o:'Niente o oggetti'};
@@ -177,6 +188,8 @@ const G=RAW.map(r=>({n:r[0],t:r[1],o:r[2],part:r[3],tags:r[4].split(' '),pmin:r[
 const byN=Object.fromEntries(G.map(g=>[g.n,g]));
 
 const FULL=GV.FULL;
+const NEW=GV.NEW||null; /* solo nell'anteprima di revisione */
+const isNew=(n,x)=>!!(NEW&&NEW[n]&&NEW[n].includes(x));
 /* ---------- icone ---------- */
 const IC={pl:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-4 3.3-6 6.5-6s5.7 2 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2 .8 3.2 2.6 3.6 5.6"/></svg>',tm:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',kd:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M7 21l1.5-7h7L17 21M6 12l6-2 6 2"/></svg>'};
 const star='<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
@@ -214,11 +227,11 @@ const filtered=()=>G.filter(g=>{
  if(st.q){const h=norm([g.t,g.o,g.d,PARTS[g.part].n,...g.tags.map(t=>TAGS[t])].join(' '));if(!norm(st.q).split(/\s+/).every(w=>h.includes(w)))return false}
  return true});
 
-const cardHTML=g=>`<a class="gc" href="#gioco-${g.n}" style="--tab:${PARTS[g.part].c}">${FULL[g.n]&&Object.keys(FULL).length<G.length?'<span class="full">scheda completa</span>':''}<span class="nr">n. ${g.n} · ${PARTS[g.part].n}</span><h3>${g.t}</h3>${g.o?`<span class="orig">(${g.o})</span>`:''}<p>${g.d}</p><div class="meta"><span>${IC.pl}${range(g.pmin,g.pmax)}</span><span>${IC.tm}${range(g.dmin,g.dmax)} min</span><span${st.kids?' class="kidtag"':''}>${IC.kd}${g.age}+</span><span title="Difficoltà">${dots(g.diff)}</span></div></a>`;
+const cardHTML=g=>`<a class="gc" href="#gioco-${g.n}" style="--tab:${PARTS[g.part].c}">${NEW&&NEW[g.n]?'<span class="full">rivista</span>':''}<span class="nr">n. ${g.n} · ${PARTS[g.part].n}</span><h3>${g.t}</h3>${g.o?`<span class="orig">(${g.o})</span>`:''}<p>${g.d}</p><div class="meta"><span>${IC.pl}${range(g.pmin,g.pmax)}</span><span>${IC.tm}${range(g.dmin,g.dmax)} min</span><span${st.kids?' class="kidtag"':''}>${IC.kd}${g.age}+</span><span title="Difficoltà">${dots(g.diff)}</span></div></a>`;
 
 const renderList=()=>{
  const L=filtered();
- $('main').innerHTML=`<div class="count"><h2>${L.length} ${L.length===1?'gioco':'giochi'}</h2><small>${Object.keys(FULL).length<G.length?Object.keys(FULL).length+" schede complete su "+G.length:"Ogni gioco ha la sua scheda completa"}</small></div>`+(L.length?`<div class="list">${L.map(cardHTML).join('')}</div>`:`<div class="empty"><p class="hand" style="font-size:24px;margin:0 0 6px">Nessun gioco con questi filtri</p><button class="reset" id="reset2">Azzera i filtri</button></div>`);
+ $('main').innerHTML=(NEW?`<div class="anteprima"><b>Anteprima della revisione</b><br>${Object.keys(NEW).length} schede rivedute: in ognuna le righe nuove o riscritte sono evidenziate in giallo. In cima a ogni scheda c'è il nuovo riquadro «Obiettivo»; le convenzioni comuni sono nella nuova pagina <a href="#regole">Regole generali</a>.</div>`:'')+`<div class="count"><h2>${L.length} ${L.length===1?'gioco':'giochi'}</h2><small>${Object.keys(FULL).length<G.length?Object.keys(FULL).length+" schede complete su "+G.length:"Ogni gioco ha la sua scheda completa"}</small></div>`+(L.length?`<div class="list">${L.map(cardHTML).join('')}</div>`:`<div class="empty"><p class="hand" style="font-size:24px;margin:0 0 6px">Nessun gioco con questi filtri</p><button class="reset" id="reset2">Azzera i filtri</button></div>`);
  const r2=$('reset2');if(r2)r2.onclick=resetAll;
 };
 
@@ -229,8 +242,8 @@ const renderDetail=n=>{
  const meta=[['Giocatori',M.g],['Materiali',M.m],['Difficoltà',M.diff],['Durata',M.dur],['Per bambini',M.kid],['Meccanica',M.mec]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
  let body='';
  if(F){
-  const secs=F.sec.map(s=>`<div class="sec"><h4>${s.h}</h4><ol>${s.li.map(x=>`<li>${x}</li>`).join('')}</ol>${s.tb?`<div style="overflow-x:auto"><table class="tb"><tr>${s.tb.h.map(h=>`<th>${h}</th>`).join('')}</tr>${s.tb.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:''}</div>`).join('');
-  body=(st.kids?kidsBox(g,F):'')+`<section class="blk"><h3>Di cosa si tratta</h3><p>${F.desc}</p></section><section class="blk"><h3>Schema</h3><figure class="fig2" style="margin:0">${drawSchema(F.schema)}<figcaption>${F.cap}</figcaption></figure></section><section class="blk"><h3>Regole passo passo</h3>${secs}</section>`+(st.kids?'':kidsBox(g,F))+`<section class="blk"><h3>Consiglio tattico</h3><p class="tip">${F.tip}</p></section>`+(F.rev?`<p class="rev"><b>Nota di revisione.</b> ${F.rev}</p>`:'');
+  const secs=F.sec.map(s=>`<div class="sec"><h4>${s.h}</h4><ol>${s.li.map(x=>`<li${isNew(n,x)?' class="nuovo"':''}>${x}</li>`).join('')}</ol>${s.tb?`<div style="overflow-x:auto"><table class="tb"><tr>${s.tb.h.map(h=>`<th>${h}</th>`).join('')}</tr>${s.tb.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:''}</div>`).join('');
+  body=(F.obj?`<div class="obj${NEW?' anteprima':''}"><b>Obiettivo</b><p>${F.obj}</p></div>`:'')+(st.kids?kidsBox(g,F):'')+`<section class="blk"><h3>Di cosa si tratta</h3><p>${F.desc}</p></section><section class="blk"><h3>Schema</h3><figure class="fig2" style="margin:0">${drawSchema(F.schema)}<figcaption>${F.cap}</figcaption></figure></section><section class="blk"><h3>Regole passo passo</h3>${secs}<p class="gl">Chi dà le carte, verso di gioco, parità, mazzo finito e significato di presa, briscola, piatto: <a href="#regole">regole generali e glossario</a>.</p></section>`+(st.kids?'':kidsBox(g,F))+`<section class="blk"><h3>Consiglio tattico</h3><p class="tip">${F.tip}</p></section>`+(F.rev?`<p class="rev"><b>Nota di revisione.</b> ${F.rev}</p>`:'');
  } else {
   body=`<section class="blk"><h3>Di cosa si tratta</h3><p>${g.d}</p></section><div class="blk soon"><p class="hand" style="font-size:22px;margin:0 0 4px">Scheda completa in arrivo</p><p style="margin:0">Regole passo passo, schema illustrato e variante per bambini verranno aggiunti nella fase 2.</p></div>`;
  }
@@ -260,11 +273,17 @@ const KIT=`<article class="det" style="--tab:var(--red)"><a class="back" href="#
 </table></div></section>
 <p class="rev"><b>Correzioni rispetto al compendio.</b> Kit portato a 15 dadi e monete aggiunte; il n. 18 diventa «Tokyo e Craps (Mia, Mäxchen)»; la Parte IV comprende i n. 35, 42, 51, 52 e 53; nuova Parte V «Memoria e cooperativi» con i n. 36–40.</p></article>`;
 
+
+const RG=GV.REGOLE;
+const GLO=`<article class="det" style="--tab:var(--blue)"><a class="back" href="#">← Tutti i giochi</a><div class="dhead"><div><span class="nr">Valgono per tutti i giochi</span><h2>Regole generali e glossario</h2></div></div>
+<section class="blk"><h3>Quando la scheda non dice altro</h3><div class="sec"><ol>${RG.gen.map(x=>`<li>${x}</li>`).join('')}</ol></div></section>
+<section class="blk"><h3>Glossario</h3><dl class="gls">${RG.glo.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl></section></article>`;
+
 /* ---------- router ---------- */
 const route=()=>{
  const h=location.hash.slice(1);const m=h.match(/^gioco-(\d+)$/);
  document.body.classList.toggle('detail',!!h);
- if(m)renderDetail(+m[1]);else if(h==='kit')$('main').innerHTML=KIT;else renderList();
+ if(m)renderDetail(+m[1]);else if(h==='kit')$('main').innerHTML=KIT;else if(h==='regole')$('main').innerHTML=GLO;else renderList();
  if(h){window.scrollTo(0,0);$('main').focus({preventScroll:true})}
 };
 const refresh=()=>{renderChips();if(location.hash&&location.hash!=='#'){location.hash=''}else renderList()};

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Compendio dei Giochi da Viaggio</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#18233f;--soft:#55607a;--line:#c9d2e6;--paper:#fff;--bg:#fff;--blue:#1f47c6;--red:#cf2b26;--note:#fff2a8;--noteink:#3b3000;--tI:#cf2b26;--tII:#1d8048;--tIII:#1f47c6;--tIV:#d06a00;--tV:#7a3dc2}
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:10.5pt/1.45 "Source Sans 3",sans-serif}
+h1,h2,h3,.hand{font-family:Kalam,cursive;font-weight:700;line-height:1.1;margin:0}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center;padding:0 10mm;background-image:linear-gradient(rgba(31,71,198,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(31,71,198,.1) 1px,transparent 1px);background-size:6mm 6mm;page-break-after:always}
+.cover h1{font-size:40pt}
+.cover h1 span{color:var(--red)}
+.cover p{font-size:13pt;max-width:140mm}
+.cover .parts{display:flex;flex-wrap:wrap;gap:3mm;margin-top:8mm}
+.cover .parts span{border-left:5mm solid;padding:1mm 3mm;font-weight:600}
+h2.sec{font-size:22pt;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid var(--ink)}
+.intro p{margin:0 0 3mm}
+table{border-collapse:collapse;width:100%;font-size:9pt}
+th,td{border:1px solid var(--line);padding:1.2mm 2mm;text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:600;background:#f4f6fb}
+.matrix td:nth-child(1){white-space:nowrap}
+.part{page-break-before:always}
+.part h2{font-size:26pt;border-left:6mm solid var(--tab);padding-left:4mm;margin-bottom:6mm}
+.game{page-break-before:always;--tab:var(--ink)}
+.ghead{border-left:5mm solid var(--tab);padding-left:4mm;margin-bottom:3mm}
+.ghead .nr{font:700 11pt Kalam,cursive;color:var(--tab)}
+.ghead h3{font-size:20pt}
+.ghead .orig{color:var(--soft)}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);border-radius:2mm;margin:2mm 0 3mm;overflow:hidden}
+.meta div{padding:1.5mm 2.5mm;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:9.5pt}
+.meta div:nth-child(3n){border-right:0}
+.meta b{display:block;font-size:8pt;color:var(--soft);font-weight:600}
+.desc{margin:0 0 3mm}
+figure{margin:0 0 3mm;border:1px solid var(--line);border-radius:2mm;padding:2mm;page-break-inside:avoid}
+figure svg{display:block;width:100%;max-width:120mm;height:auto;margin:0 auto}
+figcaption{font-size:9pt;color:var(--soft);margin-top:1mm}
+.sub h4{font:700 12.5pt Kalam,cursive;color:var(--blue);margin:2.5mm 0 1mm;page-break-after:avoid}
+.sub ol{margin:0;padding-left:5mm}
+.sub li{margin-bottom:1mm}
+.sub li::marker{color:var(--red);font-weight:700}
+.sub table{width:auto;margin:1.5mm 0}
+.kids{background:var(--note);color:var(--noteink);border-radius:1.5mm;padding:2.5mm 4mm;margin:3mm 0;page-break-inside:avoid}
+.kids h4{font:700 12.5pt Kalam,cursive;margin:0}
+.kids ol{margin:1mm 0 0;padding-left:5mm}
+.tip{border-left:1mm solid var(--blue);padding-left:3mm;margin:3mm 0;page-break-inside:avoid}
+.rev{font-size:8.5pt;color:var(--soft);border:1px dashed var(--line);border-radius:1.5mm;padding:1.5mm 3mm;page-break-inside:avoid}
+.rev b{color:var(--red)}
+.obj{border:1.5px solid var(--red);border-radius:2mm;padding:1.5mm 3mm;margin:0 0 3mm;page-break-inside:avoid}
+.obj b{font:700 12pt Kalam,cursive;color:var(--red);margin-right:2mm}
+.gls{columns:2;column-gap:8mm;font-size:9.5pt;margin:0}
+.gls div{break-inside:avoid;margin-bottom:1.5mm}
+.gls dt{font-weight:700;display:inline}
+.gls dd{display:inline;margin:0}
+.toc{columns:2;column-gap:8mm;font-size:9.5pt}
+.toc div{break-inside:avoid;display:flex;gap:2mm}
+.toc .n{color:var(--soft);min-width:7mm;text-align:right}
+</style>
+</head>
+<body>
+<section class="cover">
+  <h1>Giochi da <span>Viaggio</span></h1>
+  <p class="hand" style="font-size:18pt;margin:4mm 0">Compendio completo: 64 giochi di logica, deduzione, bluff e memoria</p>
+  <p>Carte, dadi, carta e penna. Per ogni gioco: regole passo passo, uno schema, la variante per bambini e un consiglio tattico.</p>
+  <div class="parts" id="coverParts"></div>
+  <p style="margin-top:10mm;color:var(--soft);font-size:10pt">Edizione dicembre 2026 · generata dalle stesse schede dell'app «Giochi da Viaggio»</p>
+</section>
+
+<section class="intro" style="page-break-after:always">
+  <h2 class="sec">Il kit essenziale</h2>
+  <ol>
+    <li>2 mazzi da 54 carte francesi con dorsi di colore diverso, da non mescolare nei giochi a informazione nascosta.</li>
+    <li>15 dadi a 6 facce (almeno 10): Perudo ne chiede 5 a testa.</li>
+    <li>20–30 monete o fiches, oppure tacche a matita sul blocchetto.</li>
+    <li>Un blocchetto a quadretti, 2 penne di colore diverso e una matita.</li>
+    <li>Qualche piccolo oggetto vario per il Gioco di Kim.</li>
+  </ol>
+  <h2 class="sec" style="margin-top:6mm">Mazzi derivati da un solo mazzo</h2>
+  <table>
+    <tr><th>Mazzo</th><th>Come si ricava</th></tr>
+    <tr><td>Italiano da 40</td><td>Togli 8, 9 e 10; J = 8, Q = 9, K = 10 (nella briscola K = Re, Q = Cavallo, J = Fante); ♦ = denari, il 7♦ è il settebello.</td></tr>
+    <tr><td>Fuochi d'Artificio (Hanabi), 40</td><td>Dall'A al 10 dei quattro semi; valori di gioco nella scheda n. 39.</td></tr>
+    <tr><td>La Lettera d'Amore, 16</td><td>4 Assi + 1 Jolly, due 2, due 3, due 4, due 5, un 6, un 7, un 8.</td></tr>
+    <tr><td>La Volpe nel Bosco, 33</td><td>Dall'A al J di ♣, ♦ e ♥.</td></tr>
+    <tr><td>Corte (Coup), 15</td><td>Tre copie di K, Q, J, 10 e A.</td></tr>
+    <tr><td>Teschi (Skull)</td><td>A ogni giocatore 3 carte numerali (rose) e 1 figura (teschio).</td></tr>
+    <tr><td>La Missione (The Crew)</td><td>Dall'A al 9 dei quattro semi più i quattro Fanti (razzi); dal secondo mazzo A–9 per i compiti.</td></tr>
+    <tr><td>Codice Segreto (Coda)</td><td>A–Q di picche da un mazzo e A–Q di cuori dall'altro: il dorso mostra il colore.</td></tr>
+    <tr><td>Poker degli Scarafaggi</td><td>Dall'A all'8 di entrambi i mazzi: 64 carte, 8 per valore.</td></tr>
+    <tr><td>Lupus</td><td>Re per i lupi, Q♥ Veggente, J♥ Medico, numerali per i cittadini.</td></tr>
+  </table>
+  <h2 class="sec" style="margin-top:6mm">Come leggere le schede</h2>
+  <p>Ogni scheda riporta giocatori, materiali, difficoltà, durata, età consigliata e meccanica. Le varianti per bambini segnate «proposta nuova» non vengono dal regolamento originale: sono state scritte per questo compendio e vanno provate. Il riquadro «Obiettivo» in cima a ogni scheda dice che cosa si deve ottenere per vincere; le convenzioni comuni (chi dà le carte, verso di gioco, parità) sono nelle regole generali. La nota di revisione in fondo alla scheda segnala correzioni e adattamenti non ufficiali.</p>
+</section>
+
+<section class="intro" style="page-break-after:always">
+  <h2 class="sec">Regole generali: quando la scheda non dice altro</h2>
+  <ol id="gen"></ol>
+  <h2 class="sec" style="margin-top:6mm">Glossario</h2>
+  <dl class="gls" id="glo"></dl>
+</section>
+
+<section style="page-break-after:always">
+  <h2 class="sec">Matrice dei giochi</h2>
+  <table class="matrix" id="matrix"><tr><th>N.</th><th>Gioco</th><th>Parte</th><th>Giocatori</th><th>Età</th><th>Durata</th><th>Diff.</th><th>In breve</th></tr></table>
+</section>
+
+<section>
+  <h2 class="sec">Indice per parte</h2>
+  <div class="toc" id="toc"></div>
+</section>
+
+<main id="games"></main>
+
+<script src="dati/catalogo.js"></script>
+<script src="dati/schede-01.js"></script>
+<script src="dati/schede-02.js"></script>
+<script src="dati/schede-03.js"></script>
+<script src="dati/schede-04.js"></script>
+<script src="dati/schede-05.js"></script>
+<script src="dati/schede-06.js"></script>
+<script src="dati/regole.js"></script>
+<script src="schemi.js"></script>
+<script>
+{
+const PARTS={I:['Parte I · Carte','var(--tI)'],II:['Parte II · Dadi','var(--tII)'],III:['Parte III · Carta e penna','var(--tIII)'],IV:['Parte IV · Party e deduzione sociale','var(--tIV)'],V:['Parte V · Memoria e cooperativi','var(--tV)']};
+const DIFF=['','Bassa','Media','Alta'];
+const G=GV.RAW.map(r=>({n:r[0],t:r[1],o:r[2],part:r[3],pmin:r[5],pmax:r[6],age:r[7],dmin:r[8],dmax:r[9],diff:r[10],d:r[12]}));
+const rg=(a,b)=>a===b?`${a}`:`${a}–${b}`;
+const order=['I','II','III','IV','V'];
+const byPart=order.map(p=>[p,G.filter(g=>g.part===p).sort((a,b)=>a.n-b.n)]);
+document.getElementById('coverParts').innerHTML=order.map(p=>`<span style="border-color:${PARTS[p][1]}">${PARTS[p][0].split('· ')[1]}</span>`).join('');
+document.getElementById('matrix').innerHTML+=G.slice().sort((a,b)=>a.n-b.n).map(g=>`<tr><td>${g.n}</td><td><b>${g.t}</b>${g.o?`<br><span style="color:var(--soft)">${g.o}</span>`:''}</td><td>${g.part}</td><td>${rg(g.pmin,g.pmax)}</td><td>${g.age}+</td><td>${rg(g.dmin,g.dmax)}′</td><td>${DIFF[g.diff]}</td><td>${g.d}</td></tr>`).join('');
+document.getElementById('toc').innerHTML=byPart.map(([p,L])=>`<div style="margin-top:2mm"><b style="color:${PARTS[p][1]}">${PARTS[p][0]}</b></div>`+L.map(g=>`<div><span class="n">${g.n}</span><span>${g.t}</span></div>`).join('')).join('');
+const F=GV.FULL;
+document.getElementById('gen').innerHTML=GV.REGOLE.gen.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('glo').innerHTML=GV.REGOLE.glo.map(([t,d])=>`<div><dt>${t}.</dt> <dd>${d}</dd></div>`).join('');
+document.getElementById('games').innerHTML=byPart.map(([p,L])=>`<section class="part" style="--tab:${PARTS[p][1]}"><h2>${PARTS[p][0]}</h2>${L.map(g=>`<div style="padding:1mm 0"><b>${g.n}. ${g.t}</b>${g.o?` (${g.o})`:''} — ${g.d}</div>`).join('')}</section>`+L.map(g=>{const f=F[g.n],m=f.meta;
+ const secs=f.sec.map(s=>`<div class="sub"><h4>${s.h}</h4><ol>${s.li.map(x=>`<li>${x}</li>`).join('')}</ol>${s.tb?`<table><tr>${s.tb.h.map(h=>`<th>${h}</th>`).join('')}</tr>${s.tb.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`:''}</div>`).join('');
+ return `<article class="game" style="--tab:${PARTS[p][1]}"><div class="ghead"><span class="nr">n. ${g.n} · ${PARTS[p][0].split('· ')[1]}</span><h3>${g.t}</h3>${g.o?`<div class="orig">(${g.o})</div>`:''}</div>
+ <div class="meta">${[['Giocatori',m.g],['Materiali',m.m],['Difficoltà',m.diff],['Durata',m.dur],['Per bambini',m.kid],['Meccanica',m.mec]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div>
+ <p class="obj"><b>Obiettivo</b>${f.obj}</p><p class="desc">${f.desc}</p><figure>${drawSchema(f.schema)}<figcaption>${f.cap}</figcaption></figure>${secs}
+ <div class="kids"><h4>Per i bambini: ${f.kids.t}</h4><div><b>${f.kids.age}</b></div><ol>${f.kids.li.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ <p class="tip"><b>Consiglio tattico.</b> ${f.tip}</p>${f.rev?`<p class="rev"><b>Nota di revisione.</b> ${f.rev}</p>`:''}</article>`}).join('')).join('');
+document.body.dataset.ready='1';
+}
+</script>
+</body>
+</html>
