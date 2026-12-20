@@ -1,4 +1,4 @@
-/* Giochi 23–35. File generato: modificare le schede qui o con gli script in strumenti/. */
+/* Giochi 23–35. File generato dagli script di revisione. */
 GV.add({
 23:{
  "meta": {

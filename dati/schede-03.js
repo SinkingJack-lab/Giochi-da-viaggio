@@ -1,4 +1,4 @@
-/* Giochi 12–22 (tranne 20). File generato: modificare le schede qui o con gli script in strumenti/. */
+/* Giochi 12–22 (tranne 20). File generato dagli script di revisione. */
 GV.add({
 12:{
  "meta": {
@@ -35,7 +35,8 @@ GV.add({
    "h": "Il piatto",
    "li": [
     "Chi fa più prese incassa il piatto: 3 prese vincono sempre; 2 bastano se nessun altro ne ha 2. In caso di parità il piatto resta per la mano successiva.",
-    "Chi è rimasto in gioco e fa zero prese «va bourré»: versa nel piatto successivo una somma pari all'intero piatto appena giocato."
+    "Chi è rimasto in gioco e fa zero prese «va bourré»: versa nel piatto successivo una somma pari all'intero piatto appena giocato.",
+    "Versione adottata: chi va bourré paga l'intero piatto. In alcuni gruppi paga solo la quota iniziale o il piatto ha un tetto massimo: concordatelo prima."
    ]
   }
  ],
@@ -89,7 +90,7 @@ GV.add({
     "L'avversario mostra le sue e può attaccare le proprie carte spaiate alle tue combinazioni.",
     "Chi ha bussato vince la differenza tra i due deadwood. Se invece l'avversario ha un deadwood uguale o minore, fa undercut: è lui a prendere la differenza più il bonus. Il gin non può mai subire undercut.",
     "Gin: se bussi con deadwood zero prendi un bonus, e l'avversario non può attaccare carte.",
-    "Bonus: gin 25 punti (spesso 20), undercut 25 (spesso 10). Decidete prima quali usare. Si gioca fino a 100 punti."
+    "Bonus: gin 25 punti, undercut 25 punti. Esistono varianti locali (gin 20, undercut 10 o 20): se le usate, decidetelo prima. Si gioca fino a 100 punti."
    ]
   }
  ],
@@ -103,7 +104,7 @@ GV.add({
   ]
  },
  "tip": "Nei primi turni tieni le carte basse: se l'avversario bussa presto, pesano poco. Osserva cosa raccoglie dagli scarti: ti dice quali set o scale sta costruendo.",
- "rev": "Il compendio indica gin +20 e undercut +10: sono valori diffusi, ma i bonus standard sono 25 e 25. Indicate entrambe le possibilità.",
+ "rev": "Bonus standard 25 per il gin e 25 per l'undercut; il compendio originale indicava 20 e 10, che sono solo varianti locali.",
  "obj": "Arrivare per primi a 100 punti chiudendo le mani con meno carte spaiate dell'avversario."
 },
 14:{

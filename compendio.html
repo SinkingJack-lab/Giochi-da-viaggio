@@ -5,7 +5,7 @@
 <title>Compendio dei Giochi da Viaggio</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--ink:#18233f;--soft:#55607a;--line:#c9d2e6;--paper:#fff;--bg:#fff;--blue:#1f47c6;--red:#cf2b26;--note:#fff2a8;--noteink:#3b3000;--tI:#cf2b26;--tII:#1d8048;--tIII:#1f47c6;--tIV:#d06a00;--tV:#7a3dc2}
+:root{--ink:#18233f;--soft:#55607a;--line:#c9d2e6;--paper:#fff;--bg:#fff;--blue:#1f47c6;--red:#cf2b26;--note:#fff2a8;--noteink:#3b3000;--tI:#cf2b26;--tII:#1d8048;--tIII:#1f47c6;--tIV:#d06a00;--tV:#7a3dc2;--tVI:#0e7c86}
 @page{size:A4;margin:16mm 15mm 18mm}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:10.5pt/1.45 "Source Sans 3",sans-serif}
@@ -62,17 +62,17 @@ figcaption{font-size:9pt;color:var(--soft);margin-top:1mm}
 <body>
 <section class="cover">
   <h1>Giochi da <span>Viaggio</span></h1>
-  <p class="hand" style="font-size:18pt;margin:4mm 0">Compendio completo: 64 giochi di logica, deduzione, bluff e memoria</p>
+  <p class="hand" style="font-size:18pt;margin:4mm 0">Compendio completo: 80 giochi di logica, deduzione, bluff, memoria e solitari</p>
   <p>Carte, dadi, carta e penna. Per ogni gioco: regole passo passo, uno schema, la variante per bambini e un consiglio tattico.</p>
   <div class="parts" id="coverParts"></div>
-  <p style="margin-top:10mm;color:var(--soft);font-size:10pt">Edizione dicembre 2026 · generata dalle stesse schede dell'app «Giochi da Viaggio»</p>
+  <p style="margin-top:10mm;color:var(--soft);font-size:10pt">Edizione ampliata, dicembre 2026 · generata dalle stesse schede dell'app «Giochi da Viaggio»</p>
 </section>
 
 <section class="intro" style="page-break-after:always">
   <h2 class="sec">Il kit essenziale</h2>
   <ol>
     <li>2 mazzi da 54 carte francesi con dorsi di colore diverso, da non mescolare nei giochi a informazione nascosta.</li>
-    <li>15 dadi a 6 facce (almeno 10): Perudo ne chiede 5 a testa.</li>
+    <li>Dadi a 6 facce: 15 sono il kit intermedio, 30 il kit completo. Perudo ne chiede 5 per giocatore: 10 in 2, 15 in 3, 20 in 4, 25 in 5, 30 in 6.</li>
     <li>20–30 monete o fiches, oppure tacche a matita sul blocchetto.</li>
     <li>Un blocchetto a quadretti, 2 penne di colore diverso e una matita.</li>
     <li>Qualche piccolo oggetto vario per il Gioco di Kim.</li>
@@ -121,15 +121,16 @@ figcaption{font-size:9pt;color:var(--soft);margin-top:1mm}
 <script src="dati/schede-04.js"></script>
 <script src="dati/schede-05.js"></script>
 <script src="dati/schede-06.js"></script>
+<script src="dati/schede-07.js"></script>
 <script src="dati/regole.js"></script>
 <script src="schemi.js"></script>
 <script>
 {
-const PARTS={I:['Parte I · Carte','var(--tI)'],II:['Parte II · Dadi','var(--tII)'],III:['Parte III · Carta e penna','var(--tIII)'],IV:['Parte IV · Party e deduzione sociale','var(--tIV)'],V:['Parte V · Memoria e cooperativi','var(--tV)']};
+const PARTS={I:['Parte I · Carte','var(--tI)'],II:['Parte II · Dadi','var(--tII)'],III:['Parte III · Carta e penna','var(--tIII)'],IV:['Parte IV · Party e deduzione sociale','var(--tIV)'],V:['Parte V · Memoria e cooperativi','var(--tV)'],VI:['Parte VI · Solitari','var(--tVI)']};
 const DIFF=['','Bassa','Media','Alta'];
 const G=GV.RAW.map(r=>({n:r[0],t:r[1],o:r[2],part:r[3],pmin:r[5],pmax:r[6],age:r[7],dmin:r[8],dmax:r[9],diff:r[10],d:r[12]}));
 const rg=(a,b)=>a===b?`${a}`:`${a}–${b}`;
-const order=['I','II','III','IV','V'];
+const order=['I','II','III','IV','V','VI'];
 const byPart=order.map(p=>[p,G.filter(g=>g.part===p).sort((a,b)=>a.n-b.n)]);
 document.getElementById('coverParts').innerHTML=order.map(p=>`<span style="border-color:${PARTS[p][1]}">${PARTS[p][0].split('· ')[1]}</span>`).join('');
 document.getElementById('matrix').innerHTML+=G.slice().sort((a,b)=>a.n-b.n).map(g=>`<tr><td>${g.n}</td><td><b>${g.t}</b>${g.o?`<br><span style="color:var(--soft)">${g.o}</span>`:''}</td><td>${g.part}</td><td>${rg(g.pmin,g.pmax)}</td><td>${g.age}+</td><td>${rg(g.dmin,g.dmax)}′</td><td>${DIFF[g.diff]}</td><td>${g.d}</td></tr>`).join('');

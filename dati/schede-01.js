@@ -1,4 +1,4 @@
-/* Schede pilota (1, 20, 39, 42, 48). File generato: modificare le schede qui o con gli script in strumenti/. */
+/* Schede pilota (1, 20, 39, 42, 48). File generato dagli script di revisione. */
 GV.add({
 1:{
  "meta": {
@@ -163,7 +163,8 @@ GV.add({
   {
    "h": "Il mazzo",
    "li": [
-    "Ogni seme fornisce dieci carte, con il valore di gioco della tabella. Scrivetela sul blocchetto, in vista di tutti."
+    "Ogni seme fornisce dieci carte, con il valore di gioco della tabella. Scrivetela sul blocchetto, in vista di tutti.",
+    "La distribuzione riprende quella dell'originale (tre 1, due 2, due 3, due 4 e un 5 per colore), adattata alle carte francesi: qui i colori sono quattro invece di cinque."
    ],
    "tb": {
     "h": [
@@ -222,7 +223,7 @@ GV.add({
    "li": [
     "Alla terza miccia bruciata la squadra perde subito.",
     "Altrimenti la partita finisce quando tutte le pile sono a 5, oppure quando il mazzo finisce e ognuno ha fatto un ultimo turno.",
-    "Il punteggio è la somma dei valori in cima alle pile: massimo 20; 18–19 è un risultato ottimo.",
+    "Il punteggio è la somma dei valori in cima alle pile: con quattro semi il massimo è 20 (l'originale, a cinque colori, arriva a 25). 18–19 è un risultato ottimo.",
     "Ogni comunicazione fuori dagli indizi è vietata: niente smorfie, pause eloquenti o commenti."
    ]
   }

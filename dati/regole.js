@@ -1,16 +1,18 @@
 /* Regole generali e glossario, usati dall'app e dal compendio */
 GV.REGOLE={
  "gen": [
+  "Queste sono convenzioni, non regole universali: valgono solo quando la scheda del gioco non dice nulla. In caso di conflitto prevalgono sempre le regole della scheda.",
   "Chi comincia: se la scheda non lo indica, si sceglie a sorte (per esempio, carta più alta o dado più alto). Nei giochi per bambini comincia il più giovane.",
-  "Verso di gioco: senso orario, cioè verso sinistra. Fanno eccezione i giochi tradizionali italiani (Scopa, Briscola Chiamata, Tressette, Sette e Mezzo), che si danno e si giocano in senso antiorario, verso destra.",
-  "Mazziere: mescola, fa tagliare dal vicino e distribuisce le carte una alla volta, coperte, a partire dal giocatore successivo nel verso di gioco. Cambia a ogni mano, passando al giocatore successivo.",
+  "Verso di gioco: è quello indicato dalla scheda. Se la scheda non lo dice, decidetelo prima: il senso orario (verso sinistra) è il più diffuso, mentre i giochi tradizionali italiani come Scopa, Briscola e Tressette si giocano in senso antiorario.",
+  "Mazziere: mescola, fa tagliare dal vicino e distribuisce come indica la scheda. Se la scheda non lo dice, di solito si dà una carta alla volta, coperta, a partire dal giocatore successivo, e il mazziere cambia a ogni mano.",
   "Primo a giocare: il giocatore dopo il mazziere, nel verso di gioco. Nei giochi di prese, chi vince una presa esce alla presa successiva.",
   "Errori di distribuzione: se durante la distribuzione una carta si scopre o qualcuno riceve un numero sbagliato di carte, si rimescola e si ridistribuisce.",
-  "Mazzo finito: se il mazzo da cui si pesca finisce, si rimescolano gli scarti tranne quello in cima e si forma un nuovo mazzo.",
+  "Mazzo finito: che cosa succede lo dice la scheda; in alcuni giochi la mano finisce, in altri si rimescolano gli scarti. Se la scheda non lo dice, concordatelo prima: la soluzione più comune è rimescolare gli scarti tranne quello in cima.",
   "Giochi a due: chi comincia ha spesso un vantaggio, quindi si alterna il primo giocatore da una partita all'altra.",
   "Parità a fine partita: si gioca una mano o un giro di spareggio; se si pareggia ancora, la vittoria è condivisa.",
   "Informazioni: le carte in mano non si mostrano e non si comunicano, salvo quando il gioco lo prevede (dichiarazioni, bluff, indizi dei giochi cooperativi). Quello che è sul tavolo scoperto si può guardare in ogni momento.",
-  "Punteggio: si tiene sul blocchetto, una colonna per giocatore o per squadra, e si somma alla fine di ogni mano."
+  "Punteggio: si tiene sul blocchetto, una colonna per giocatore o per squadra, e si somma alla fine di ogni mano.",
+  "Varianti locali: molti giochi tradizionali hanno regole diverse da zona a zona. Ogni scheda indica la versione adottata e le scelte da fissare prima della partita (punteggi, spareggi, segnali)."
  ],
  "glo": [
   [

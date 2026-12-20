@@ -1,4 +1,4 @@
-/* Giochi 2–11. File generato: modificare le schede qui o con gli script in strumenti/. */
+/* Giochi 2–11. File generato dagli script di revisione. */
 GV.add({
 2:{
  "meta": {
@@ -17,10 +17,39 @@ GV.add({
    "h": "Preparazione",
    "li": [
     "Castello: in fondo i 4 Re mescolati, sopra le 4 Donne, in cima i 4 Fanti, tutto coperto. Si scopre il primo Fante: è il primo nemico.",
-    "Taverna (mazzo di pesca): le carte dall'A al 10 più i Jolly, nessuno con 1–2 giocatori, 1 con 3, 2 con 4.",
-    "Mano massima: 8 carte in solitario, 7 in 2, 6 in 3, 5 in 4. Si pesca fino al massimo e non lo si supera mai.",
-    "Ognuno pesca dalla Taverna fino alla mano massima. Comincia un giocatore a caso e si procede in senso orario."
-   ]
+    "Taverna (mazzo di pesca): le carte dall'A al 10, più i Jolly indicati in tabella. La mano massima dipende dal numero di giocatori: si pesca fino al massimo e non lo si supera mai.",
+    "Ognuno pesca dalla Taverna fino alla mano massima. Comincia un giocatore a caso e si procede in senso orario.",
+    "Configurazione del regolamento ufficiale (Badgers from Mars, 2020). Altre edizioni o regole fatte in casa possono differire: in quel caso seguite quelle."
+   ],
+   "tb": {
+    "h": [
+     "Giocatori",
+     "Jolly nella Taverna",
+     "Mano massima"
+    ],
+    "r": [
+     [
+      "1",
+      "nessuno (i 2 Jolly a parte)",
+      "8"
+     ],
+     [
+      "2",
+      "nessuno",
+      "7"
+     ],
+     [
+      "3",
+      "1",
+      "6"
+     ],
+     [
+      "4",
+      "2",
+      "5"
+     ]
+    ]
+   }
   },
   {
    "h": "Il turno in 4 fasi",
@@ -55,7 +84,7 @@ GV.add({
    "h": "Solitario",
    "li": [
     "In solitario non si può cedere il turno.",
-    "I 2 Jolly restano fuori dalla Taverna: in qualsiasi momento puoi usarne uno per scartare la mano e ripescare fino a 8.",
+    "I 2 Jolly restano fuori dalla Taverna. All'inizio della fase 1, prima di giocare, oppure all'inizio della fase 4, prima di subire il danno, puoi girarne uno: scarti tutta la mano e ripeschi fino a 8. Non conta come pescare con i quadri e non annulla l'immunità del nemico.",
     "Vittoria d'oro senza usare Jolly, d'argento con 1, di bronzo con 2."
    ]
   }
@@ -71,7 +100,7 @@ GV.add({
   ]
  },
  "tip": "Le picche sono la vera difesa: accumularle presto su Donne e Re riduce di molto i contrattacchi. Cercate di colpire esattamente la vita residua: un Re catturato nella Taverna vale 20.",
- "rev": "Parametri verificati sul regolamento ufficiale. Aggiunte rispetto al compendio: mano di 8 carte in solitario, limite al cedere il turno, divieto di parlare delle proprie carte.",
+ "rev": "Parametri verificati sul regolamento ufficiale. Rispetto al compendio originale: tabella dei Jolly e della mano per numero di giocatori, momenti esatti in cui si gira un Jolly in solitario, limite al cedere il turno, divieto di parlare delle proprie carte.",
  "obj": "Sconfiggere in squadra tutti e 12 i nemici del castello, prima che qualcuno non riesca a reggere un contrattacco."
 },
 3:{
@@ -164,15 +193,17 @@ GV.add({
    "h": "La scala da 1 a 52",
    "li": [
     "Ogni carta ha un valore unico: prima il numero (A=1 … K=13), poi, a parità di numero, il seme, dal più basso al più alto: ♠, ♣, ♦, ♥.",
-    "Esempio: 4♠ < 4♣ < 4♦ < 4♥ < 5♠."
+    "Esempio: 4♠ < 4♣ < 4♦ < 4♥ < 5♠.",
+    "È una versione compatta per un mazzo da 52 carte. L'originale (The Mind) usa 100 carte; i livelli sono 12 in 2, 10 in 3 e 8 in 4; si parte con tante vite quanti sono i giocatori e una stella ninja, e superando alcuni livelli si guadagnano vite e stelle."
    ]
   },
   {
    "h": "Livelli",
    "li": [
-    "La squadra parte con 3 vite.",
+    "Nella versione compatta i parametri non cambiano con il numero di giocatori: 3 vite e 8 livelli (10 per i più esperti). Non ci sono stelle ninja né premi.",
     "Al livello 1 si dà 1 carta a testa, al livello 2 due, e così via fino al livello 8 (10 per i più esperti). A ogni livello si rimescola tutto il mazzo.",
-    "A ogni livello si distribuiscono le carte coperte; ognuno guarda le proprie e le tiene in mano. Il livello è superato quando tutte le carte sono state calate."
+    "A ogni livello si distribuiscono le carte coperte; ognuno guarda le proprie e le tiene in mano. Il livello è superato quando tutte le carte sono state calate.",
+    "Variante con stella ninja: la squadra ha una stella per partita. Se tutti alzano la mano, la si usa: ognuno scarta scoperta la propria carta più bassa e il livello continua."
    ]
   },
   {
@@ -202,7 +233,7 @@ GV.add({
   ]
  },
  "tip": "Il ritmo è condiviso: se qualcuno cala presto, tutti devono accelerare la propria stima. Una mano che esita a lungo sopra il tavolo comunica qualcosa: probabilmente quella carta è vicina alla tua.",
- "rev": "Versione semplificata rispetto all'originale, che usa carte da 1 a 100, vite e livelli diversi secondo il numero di giocatori e dei gettoni per scartare tutti insieme la carta più bassa.",
+ "rev": "Versione compatta non ufficiale: 52 carte, 3 vite e 8 livelli per tutti, senza stelle ninja. L'originale usa carte da 1 a 100, vite e livelli secondo il numero di giocatori e stelle ninja per scartare tutti insieme la carta più bassa.",
  "obj": "Calare insieme, senza parlare, tutte le carte in ordine crescente e superare l'ultimo livello prima di finire le vite."
 },
 5:{

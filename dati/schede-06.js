@@ -1,4 +1,4 @@
-/* Giochi 54–64. File generato: modificare le schede qui o con gli script in strumenti/. */
+/* Giochi 54–64. File generato dagli script di revisione. */
 GV.add({
 54:{
  "meta": {
@@ -256,8 +256,9 @@ GV.add({
    ]
   },
   {
-   "h": "I segnali",
+   "h": "I segnali (convenzione locale)",
    "li": [
+    "I segnali sono una convenzione: in molte zone si gioca in silenzio o se ne usano altri. Decidete prima se ammetterli.",
     "Si può parlare solo quando si esce, e solo con tre parole.",
     "«Busso»: gioca la tua carta più alta di questo seme e, se prendi, torna a questo seme.",
     "«Volo»: non ho altre carte di questo seme.",
@@ -268,7 +269,8 @@ GV.add({
    "h": "Accuso e partita",
    "li": [
     "Dopo la prima presa chi ha queste combinazioni le dichiara: tre 3, tre 2 o tre Assi 3 punti; quattro 4 punti; napoletana (A, 2 e 3 dello stesso seme) 3 punti.",
-    "Si gioca a 21, 31 o 41 punti."
+    "Si gioca a 21, 31 o 41 punti.",
+    "Se entrambe le coppie superano il traguardo nella stessa mano, vince chi ha più punti; a parità si gioca un'altra mano."
    ]
   }
  ],

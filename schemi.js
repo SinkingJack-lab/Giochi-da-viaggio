@@ -539,3 +539,182 @@ valigia(){
  return [380,134,s];
 }
 });
+
+/* ---------- edizione a 80 giochi: schemi 65–80 ---------- */
+const arr=(x1,y1,x2,y2,c='rp')=>{const a=Math.atan2(y2-y1,x2-x1),h=8,f=v=>v.toFixed(1);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}" style="stroke-width:2.2"/><path d="M${x2} ${y2}L${f(x2-h*Math.cos(a-.45))} ${f(y2-h*Math.sin(a-.45))}M${x2} ${y2}L${f(x2-h*Math.cos(a+.45))} ${f(y2-h*Math.sin(a+.45))}" class="${c}" style="stroke-width:2.2"/>`};
+const carr=(x1,y1,cx,cy,x2,y2,c='rp')=>{const a=Math.atan2(y2-cy,x2-cx),h=8,f=v=>v.toFixed(1);return `<path d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" class="${c}" style="stroke-width:2.2"/><path d="M${x2} ${y2}L${f(x2-h*Math.cos(a-.45))} ${f(y2-h*Math.sin(a-.45))}M${x2} ${y2}L${f(x2-h*Math.cos(a+.45))} ${f(y2-h*Math.sin(a+.45))}" class="${c}" style="stroke-width:2.2"/>`};
+const sbk=(x,y,sc)=>`<g transform="translate(${x},${y}) scale(${sc})">${back(0,0)}</g>`;
+const slotR=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="slot"/>`;
+Object.assign(DRAW,{
+klondike(){
+ const sc=.8,w=36*sc,h=50*sc,dx=52,x0=12,y0=78;
+ let s=sbk(x0,10,sc)+card(x0+dx,10,'4','♣','',sc)+T(x0+w/2,64,'tallone')+T(x0+dx+w/2,64,'scarti');
+ for(let i=0;i<4;i++)s+=slotR(x0+(3+i)*dx,10,w,h);
+ s+=card(x0+3*dx,10,'A','♥','',sc)+T(x0+4.5*dx+w/2,64,'quattro basi');
+ const tops=[['K','♠'],['3','♦'],['10','♠'],['7','♣'],['Q','♥'],['9','♥'],['5','♠']];
+ tops.forEach(([v,su],i)=>{const x=x0+i*dx;for(let k=0;k<i;k++)s+=sbk(x,y0+k*8,sc);s+=card(x,y0+i*8,v,su,i===5?'bad':'',sc)});
+ s+=carr(x0+5*dx+w/2,y0+40,x0+4*dx,y0-6,x0+2*dx+w/2,y0+16);
+ s+=T(190,200,'9 rosso sul 10 nero: si sposta','hr');
+ return [380,210,s];
+},
+freecell(){
+ const sc=.75,w=27,h=37.5,x0=10,dx=45;
+ let s='';
+ for(let i=0;i<8;i++)s+=slotR(x0+i*dx,10,w,h);
+ s+=T(x0+1.5*dx+w/2,62,'celle libere')+T(x0+5.5*dx+w/2,62,'basi');
+ const C=[['9♠','2♦','K♥','6♣'],['8♥','4♠','A♥','5♣'],['Q♣','7♦','3♠','J♦'],['10♥','6♠','2♣'],['K♣','9♦','4♥'],['5♦','J♠','8♣'],['3♥','Q♦','7♠'],['10♣','A♠','6♦']];
+ C.forEach((col,i)=>col.forEach((t,j)=>{const v=t.slice(0,-1),su=t.slice(-1),hi=(i===1&&j>=2);s+=card(x0+i*dx,76+j*20,v,su,hi?'bad':'',sc)}));
+ s+=carr(x0+dx+4,76+64,x0-4,96,x0+w/2,50);
+ s+=carr(x0+dx+w,76+46,x0+3*dx,70,x0+4*dx+w/2,50);
+ s+=T(190,208,'1: il 5♣ va in una cella · 2: l\'A♥ sale in base','hr');
+ return [380,216,s];
+},
+piramide(){
+ const sc=.7,w=25.2,dx=28,dy=20,x0=10,y0=8;
+ const V=[['8','♦'],['3','♣'],['J','♠'],['5','♥'],['Q','♣'],['A','♦'],['10','♠'],['2','♥'],['9','♦'],['4','♣'],['7','♥'],['Q','♠'],['6','♦'],['3','♥'],['J','♣'],['A','♠'],['5','♣'],['8','♠'],['2','♣'],['10','♦'],['4','♥']];
+ const B=[['9','♣'],['6','♥'],['7','♠'],['2','♦'],['K','♣'],['10','♥'],['4','♠']];
+ let s='',k=0;
+ for(let r=0;r<7;r++)for(let i=0;i<=r;i++){const x=x0+(6-r)*dx/2+i*dx,y=y0+r*dy;const [v,su]=r<6?V[k++]:B[i];s+=card(x,y,v,su,'',sc)}
+ const yb=y0+6*dy;
+ s+=hl(x0+dx-3,yb-3,dx+w+6,41)+hl(x0+4*dx-3,yb-3,w+6,41);
+ s+=T(220,26,'Coppie che fanno 13','hd','start');
+ ['A + Q','2 + J','3 + 10','4 + 9','5 + 8','6 + 7','K da solo'].forEach((t,i)=>{s+=T(220,50+i*19,t,i>=5?'hr':'nm','start')});
+ s+=T(220,192,'Libere: le carte non coperte','lb','start');
+ return [380,200,s];
+},
+tricime(){
+ const sc=.6,w=21.6,u=34,x0=14,y0=8,dy=17;
+ let s='';
+ const pos=[];
+ for(let k=0;k<3;k++)pos.push([0,3*k+1.5]);
+ for(let k=0;k<3;k++){pos.push([1,3*k+1]);pos.push([1,3*k+2])}
+ for(let j=0;j<9;j++)pos.push([2,j+.5]);
+ for(let j=0;j<10;j++)pos.push([3,j]);
+ const B=[['5','♠'],['9','♣'],['6','♣'],['Q','♥'],['3','♦'],['8','♠'],['A','♣'],['J','♦'],['2','♥'],['10','♣']];
+ pos.forEach(([r,j])=>{const x=x0+j*u,y=y0+r*dy;if(r<3)s+=sbk(x,y,sc);else{const [v,su]=B[j];s+=card(x,y,v,su,(j===2||j===5)?'bad':'',sc)}});
+ const yb=y0+3*dy+30+26;
+ s+=sbk(x0,yb,.8)+card(x0+44,yb,'7','♦','',.8)+T(x0+14,yb+56,'tallone')+T(x0+58,yb+56,'scarti');
+ s+=carr(x0+2*u+w/2,y0+3*dy+32,x0+2*u,yb,x0+44+28,yb+8)+carr(x0+5*u+w/2,y0+3*dy+32,x0+4*u,yb+10,x0+44+30,yb+20);
+ s+=T(150,yb+22,'sul 7: un 6 o un 8,','hr','start')+T(150,yb+42,'di qualsiasi seme','hr','start');
+ return [380,yb+66,s];
+},
+assi(){
+ const sc=.8,w=28.8,dx=80,x0=30,y0=30;
+ let s=T(x0+w/2,18,'1')+T(x0+dx+w/2,18,'2')+T(x0+2*dx+w/2,18,'3')+T(x0+3*dx+w/2,18,'4');
+ s+=card(x0,y0,'9','♠','',sc)+card(x0,y0+20,'5','♥','bad',sc)+Xm(x0+w/2,y0+40,10,'var(--red)');
+ s+=card(x0+dx,y0,'K','♦','',sc)+card(x0+dx,y0+20,'J','♥','',sc);
+ s+=card(x0+2*dx,y0,'A','♣','',sc);
+ s+=slotR(x0+3*dx,y0,w,40);
+ s+=carr(x0+2*dx+w,y0+10,x0+2.6*dx,y0-14,x0+3*dx+4,y0+12);
+ s+=T(x0+w/2+40,y0+86,'5♥ < J♥: il 5♥ si elimina','hr','start');
+ s+=T(x0+w/2+40,y0+106,'Colonna vuota: ci va una cima qualsiasi','lb','start');
+ return [380,146,s];
+},
+fisarmonica(){
+ const sc=.85,w=30.6,dx=44,x0=12,y0=48;
+ const R=[['K','♦'],['2','♣'],['9','♠'],['7','♥'],['7','♣'],['Q','♠'],['4','♦'],['J','♥']];
+ let s='';
+ R.forEach(([v,su],i)=>{s+=card(x0+i*dx,y0,v,su,i===4?'bad':'',sc)});
+ const cx=x0+4*dx+w/2;
+ s+=carr(cx,y0-2,x0+3.5*dx+w/2,y0-22,x0+3*dx+w/2,y0-2)+T(x0+3.5*dx+w/2,y0-28,'1 posto: stesso valore','hr');
+ s+=carr(cx,y0+46,x0+2.5*dx+w/2,y0+90,x0+dx+w/2,y0+46,'bp')+T(x0+2.5*dx+w/2,y0+102,'3 posti: stesso seme','hb');
+ return [380,160,s];
+},
+orologio(){
+ const cx=190,cy=122,R=92,sc=.5,w=18,h=25;
+ let s='';
+ for(let hr=1;hr<=12;hr++){const a=(hr*30-90)*Math.PI/180,x=cx+R*Math.cos(a)-w/2,y=cy+R*Math.sin(a)-h/2;s+=sbk(x,y,sc);const lx=cx+(R+24)*Math.cos(a),ly=cy+(R+24)*Math.sin(a)+5;s+=T(lx.toFixed(1),ly.toFixed(1),['A','2','3','4','5','6','7','8','9','10','J','Q'][hr-1],'nm')}
+ s+=sbk(cx-w/2,cy-h/2,sc)+T(cx,cy+30,'Re','nm');
+ const a3=0,x3=cx+R-w/2,y3=cy-h/2;
+ s+=card(x3+4,y3+12,'3','♥','',.55);
+ s+=carr(cx+12,cy-4,cx+50,cy-30,x3-2,y3+6);
+ return [380,250,s];
+},
+calculation(){
+ const sc=.8,w=28.8,dx=72,x0=84,y0=28;
+ const Bs=[[['A','♠']],[['2','♥'],['4','♣']],[['3','♦'],['6','♣']],[['4','♠']]],need=['→ 2','→ 6','→ 9','→ 8'],step=['+1','+2','+3','+4'];
+ let s='';
+ Bs.forEach((cs,i)=>{const x=x0+i*dx;cs.forEach(([v,su],j)=>{s+=card(x+j*10,y0+j*6,v,su,'',sc)});s+=T(x+w/2+5,18,'base '+step[i],'lb')+T(x+w/2+5,y0+66,need[i],i===1?'hr':'nm')});
+ s+=card(12,y0+4,'6','♠','bad',sc)+T(26,y0+66,'girata','lb');
+ s+=carr(40,y0+8,110,y0-26,x0+dx+4,y0+2);
+ const Rs=[[['K','♠'],['K','♦']],[['9','♥'],['7','♣']],[['Q','♣']],[]];
+ Rs.forEach((cs,i)=>{const x=x0+i*dx,y=y0+104;if(!cs.length)s+=slotR(x,y,w,40);cs.forEach(([v,su],j)=>{s+=card(x,y+j*16,v,su,'',sc)});s+=T(x+w/2+5,y-8,'riserva '+(i+1),'lb')});
+ s+=T(190,240,'Dalle riserve si usa solo la carta in cima','hr');
+ return [380,250,s];
+},
+pig(){
+ let s=T(10,20,'Turno 1','hd','start');
+ [4,6,5].forEach((n,i)=>{const x=20+i*64;s+=die(x,32,n,34)+T(x+17,88,['4','10','15'][i],'nm')});
+ s+=T(214,54,'«Mi fermo»','hb','start')+T(214,76,'+15 punti','hr','start');
+ s+=T(10,124,'Turno 2','hd','start');
+ [3,1].forEach((n,i)=>{const x=20+i*64;s+=die(x,136,n,34)});
+ s+=Xm(20+64+17,153,16,'var(--red)')+T(150,152,'esce 1: turno perso, 0 punti','hr','start');
+ return [380,190,s];
+},
+farklesolo(){
+ const D=[1,5,5,3,3,3];let s='';
+ D.forEach((n,i)=>{s+=die(16+i*58,20,n,38)});
+ s+=`<line x1="16" y1="70" x2="54" y2="70" class="ip"/><line x1="74" y1="70" x2="170" y2="70" class="ip"/><line x1="190" y1="70" x2="344" y2="70" class="ip"/>`;
+ s+=T(35,90,'100','nm')+T(122,90,'50 + 50','nm')+T(267,90,'tris di 3: 300','nm');
+ s+=T(190,122,'Totale 500 e tutti e sei i dadi fanno punti:','hb')+T(190,142,'si possono rilanciare tutti','hb');
+ return [380,154,s];
+},
+morpion(){
+ const g=17,x0=16,y0=16,n=12;
+ let s='';
+ for(let i=0;i<=n;i++){s+=`<line x1="${x0}" y1="${y0+i*g}" x2="${x0+n*g}" y2="${y0+i*g}" class="gl"/><line x1="${x0+i*g}" y1="${y0}" x2="${x0+i*g}" y2="${y0+n*g}" class="gl"/>`}
+ const A=['...XXXX...','...X..X...','...X..X...','XXXX..XXXX','X........X','X........X','XXXX..XXXX','...X..X...','...X..X...','...XXXX...'];
+ const px=x=>x0+(x+1)*g,py=y=>y0+(y+1)*g;
+ s+=`<line x1="${px(0)}" y1="${py(3)}" x2="${px(4)}" y2="${py(3)}" class="rp"/>`;
+ A.forEach((row,y)=>row.split('').forEach((c,x)=>{if(c==='X')s+=`<circle cx="${px(x)}" cy="${py(y)}" r="4.2" style="fill:var(--ink)"/>`}));
+ s+=`<circle cx="${px(4)}" cy="${py(3)}" r="5.2" style="fill:var(--red)"/>`;
+ s+=T(234,40,'Croce di 36 punti','hd','start')+T(234,66,'Mossa 1: il punto rosso','lbr','start')+T(234,84,'completa una fila di 5','lbr','start')+T(234,112,'Si traccia la linea','lb','start')+T(234,130,'e si conta 1 mossa','lb','start');
+ return [380,n*g+y0+12,s];
+},
+navalesolo(){
+ const c=26,x0=34,y0=34,R=[2,1,4,0,1,2],C=[0,3,2,2,1,2];
+ let s='';
+ for(let r=0;r<6;r++){s+=T(x0-14,y0+r*c+18,'ABCDEF'[r],'nm');s+=T(x0+6*c+14,y0+r*c+18,R[r],'hr');for(let k=0;k<6;k++)s+=box(x0+k*c,y0+r*c,c,c)}
+ for(let k=0;k<6;k++){s+=T(x0+k*c+c/2,y0-10,k+1,'nm');s+=T(x0+k*c+c/2,y0+6*c+20,C[k],'hr')}
+ const bar=(x,y,n)=>`<rect x="${x}" y="${y}" width="${n*20}" height="14" rx="7" style="fill:var(--blue)"/>`;
+ s+=T(244,44,'Flotta','hd','start')+bar(244,56,3)+bar(244,78,2)+bar(294,78,2)+bar(244,100,1)+bar(274,100,1)+bar(304,100,1);
+ s+=T(244,146,'numeri rossi:','lb','start')+T(244,164,'caselle di nave','lb','start')+T(244,182,'per riga e colonna','lb','start');
+ return [380,y0+6*c+34,s];
+},
+cribbage(){
+ const sc=.9,P=[['7','♠','7',''],['8','♦','15','2 punti'],['8','♣','23','coppia: 2']];
+ let s=T(10,18,'Si cala a turno e si dice il totale','hd','start');
+ P.forEach(([v,su,t,p],i)=>{const x=20+i*80;s+=card(x,30,v,su,i>0?'bad':'',sc)+T(x+16,96,t,'nm')+T(x+16,114,p,'hr')});
+ s+=T(262,52,'Non si supera','lb','start')+T(262,70,'mai 31','lb','start');
+ s+=sbk(20,136,.7)+sbk(30,136,.7)+sbk(40,136,.7)+sbk(50,136,.7)+T(44,190,'crib (del mazziere)','lb','start');
+ s+=card(220,136,'5','♥','',.8)+T(260,160,'carta di','lb','start')+T(260,176,'partenza','lb','start');
+ return [380,198,s];
+},
+schnapsen(){
+ let s=card(24,22,'10','♠')+`<g transform="translate(92,50) rotate(90)">${back(0,0)}${back(2,-2)}${back(4,-4)}</g>`;
+ s+=T(10,112,'briscola sotto il tallone','lb','start');
+ s+=card(140,30,'K','♥','bad')+card(180,30,'Q','♥','bad')+T(178,104,'matrimonio: 20','hr');
+ s+=card(286,30,'J','♠')+T(304,100,'si scambia','lb')+T(304,116,'con il 10♠','lb');
+ s+=T(10,150,'Punti: A 11 · 10 10 · K 4 · Q 3 · J 2','nm','start')+T(10,172,'66 punti: si dichiara e la mano finisce','hb','start');
+ return [380,184,s];
+},
+cuori(){
+ const cx=190;let s='';
+ s+=card(cx-18,8,'9','♣')+T(cx+30,30,'esce','lb','start');
+ s+=card(cx+60,66,'K','♣','bad')+T(cx+104,88,'prende','hr','start');
+ s+=card(cx-18,124,'Q','♠','bad')+T(cx+30,146,'scartata: 13 punti','hr','start');
+ s+=card(cx-96,66,'4','♣');
+ s+=T(10,200,'Ogni ♥ preso: 1 punto · Q♠: 13 · si cerca di farne meno','lb','start');
+ return [380,210,s];
+},
+rummy500(){
+ const sc=.85,F=[['3','♦'],['7','♥'],['J','♣'],['4','♠']];
+ let s=T(10,18,'Scarti a ventaglio','hd','start');
+ F.forEach(([v,su],i)=>{s+=card(14+i*26,30,v,su,i===1?'bad':'',sc)});
+ s+=`<path d="M40 88h98" class="rp"/><path d="M40 82v12M138 82v12" class="rp"/>`+T(89,110,'prendi tutte queste','hr');
+ s+=sbk(170,30,.85)+T(186,92,'tallone','lb');
+ s+=card(236,30,'7','♥','bad',sc)+card(268,30,'8','♥','',sc)+card(300,30,'9','♥','',sc)+T(284,110,'calata subito','hb');
+ s+=T(10,142,'La carta sepolta va usata nello stesso turno','lb','start');
+ return [380,152,s];
+}
+});

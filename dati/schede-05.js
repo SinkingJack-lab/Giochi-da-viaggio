@@ -1,4 +1,4 @@
-/* Giochi 36–53 (tranne 39, 42, 48). File generato: modificare le schede qui o con gli script in strumenti/. */
+/* Giochi 36–53 (tranne 39, 42, 48). File generato dagli script di revisione. */
 GV.add({
 36:{
  "meta": {
@@ -166,14 +166,15 @@ GV.add({
    "h": "Valori delle carte",
    "li": [
     "Ogni carta vale da 1 a 52: il valore (A = 1 … K = 13) più un numero per il seme: ♣ +0, ♦ +13, ♥ +26, ♠ +39. Esempio: Q♠ = 51.",
-    "Conviene scrivere la regola sul blocchetto, in vista di tutti."
+    "Conviene scrivere la regola sul blocchetto, in vista di tutti.",
+    "È un adattamento di The Game al mazzo da 52: la numerazione 1–52, le pile da 0 e da 53 e il trucco di 13 sostituiscono le carte da 2 a 99, le pile da 1 e da 100 e il trucco di 10 dell'originale."
    ]
   },
   {
    "h": "Preparazione",
    "li": [
     "Si scrivono 4 pile: due salgono partendo da 0, due scendono partendo da 53.",
-    "Carte in mano: 6 in solitario, 5 in 2, 4 con 3–5 giocatori."
+    "Carte in mano, come nel gioco originale: 8 in solitario, 7 in 2, 6 con 3–5 giocatori. Variante compatta, più difficile: 6, 5 e 4."
    ]
   },
   {
@@ -204,7 +205,7 @@ GV.add({
   ]
  },
  "tip": "Ogni salto sulle pile brucia numeri per tutti: gioca la carta più vicina possibile alla cima. Tieni da parte le carte che permettono il trucco all'indietro: sono le uniche che fanno recuperare spazio.",
- "rev": "Adattamento non ufficiale (l'originale ha 98 carte da 2 a 99, pile da 1 e da 100 e trucco di 10): da collaudare con 2–3 partite.",
+ "rev": "Adattamento non ufficiale al mazzo da 52 carte. Le carte in mano seguono ora l'originale (8, 7 e 6); la vecchia impostazione 6, 5 e 4 resta come variante compatta.",
  "obj": "Giocare in squadra tutte le carte sulle quattro pile."
 },
 41:{
@@ -449,7 +450,9 @@ GV.add({
    "li": [
     "Un punto ciascuno per: più carte, più denari, il settebello, la primiera. Più un punto per ogni scopa.",
     "Primiera: per ogni seme si conta la carta migliore secondo questi valori: 7 = 21, 6 = 18, A = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12, figure = 10. Vince il totale più alto.",
-    "Vince chi arriva per primo a 11 (o a 21)."
+    "Carte o denari pari (20 a 20, 5 a 5) e primiera pari: quel punto non va a nessuno.",
+    "Vince chi arriva per primo a 11 (o a 21).",
+    "Se entrambi superano il traguardo nella stessa smazzata, vince chi ha più punti; a parità si gioca un'altra smazzata."
    ]
   }
  ],
